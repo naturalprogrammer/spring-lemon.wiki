@@ -27,12 +27,13 @@ POST /core/api/signup
 )]}',
 {
    id: 8,
+   email: "newuser@example.com",
    roles: ["UNVERIFIED"],
    unverified: true,
    blocked: false,
    admin: false,
    editable: true,
    rolesEditable: false,
-   name: "Sanjay 076"
+   name: "New User"
 }
 ```
