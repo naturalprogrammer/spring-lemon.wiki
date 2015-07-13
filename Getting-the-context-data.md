@@ -5,11 +5,12 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
 Its response will look as below
 ``` json
 {
-    "loggedIn": null,
-    "context": {
-        "reCaptchaSiteKey": "Your Re captcha site key",
-        "shared": {
-            "fooBar": "The value you have put under lemon.shared.fooBar in application properties"
+    loggedIn: null,
+    context: {
+        reCaptchaSiteKey: "Your Re captcha site key",
+        shared: {
+            fooBar: "The value you have put under lemon.shared.fooBar in application properties"
+            ... other lemon.shared.* properties ...
         }
     }
 }
