@@ -1,5 +1,5 @@
 `POST /login` with `username` and `password` parameters should log a user in. The response should look like this:
-``` json
+``` javascript
 {
         id: 1,
         email: "admin@example.com",
