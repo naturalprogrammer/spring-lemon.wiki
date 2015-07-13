@@ -1,3 +1,5 @@
+# Getting the context data
+
 Call `GET /api/core/context` at startup (or anytime) to fetch
 * the useful application properties like the _ReCaptcha site key_, and
 * data about the currently logged in user
