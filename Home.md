@@ -2,7 +2,7 @@ Welcome to the spring-lemon wiki!
 
 # Getting Started API Documentation
 
-1. [[/api/core/context|Context]]
+1. [[Getting the context - /api/core/context|Context]]
 1. [[Login|Login]]
 1. [[Sign up|SignUp]]
 
