@@ -10,7 +10,7 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
     context: {
         reCaptchaSiteKey: "Your Re captcha site key",
         shared: {
-            fooBar: "The value you have put under lemon.shared.fooBar in application properties"
+            fooBar: "The value of lemon.shared.fooBar in application properties"
             /* ... other lemon.shared.* properties ... */
         }
     }
@@ -38,9 +38,10 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
         credentialsNonExpired: true
     },
     context: {
-        "reCaptchaSiteKey": "6LesIwcTAAAAAItmQumduVNtkzlk3Q-2Tf-jP1Ko",
-        "shared": {
-            "fooBar": "123..."
+        reCaptchaSiteKey: "ReCaptcha site key",
+        shared: {
+            fooBar: "The value of lemon.shared.fooBar in application properties"
+            /* ... other lemon.shared.* properties ... */
         }
     }
 }
