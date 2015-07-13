@@ -3,14 +3,14 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
 * data about the currently logged in user
 
 Its response will look as below
-``` json
+``` javascript
 {
     loggedIn: null,
     context: {
         reCaptchaSiteKey: "Your Re captcha site key",
         shared: {
             fooBar: "The value you have put under lemon.shared.fooBar in application properties"
-            // ... other lemon.shared.* properties ...
+            /* ... other lemon.shared.* properties ... */
         }
     }
 }
