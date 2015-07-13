@@ -1,33 +1,22 @@
 `POST /login` with `username` and `password` parameters should log a user in. The response should look like this:
-
+``` json
 {
-    "id": 1,
-    "createdDate": null,
-    "lastModifiedDate": null,
-    "version": 0,
-    "email": "admin@example.com",
-    "password": null,
-    "verificationCode": null,
-    "forgotPasswordCode": null,
-    "roles": [
-        "ADMIN"
-    ],
-    "captchaResponse": null,
-    "unverified": false,
-    "blocked": false,
-    "admin": true,
-    "editable": true,
-    "rolesEditable": false,
-    "name": "Administrator",
-    "enabled": true,
-    "authorities": [
-        {
-            "authority": "ROLE_ADMIN"
-        }
-    ],
-    "username": "admin@example.com",
-    "accountNonLocked": true,
-    "credentialsNonExpired": true,
-    "accountNonExpired": true,
-    "new": false
+        id: 1,
+        email: "admin@example.com",
+        roles: [
+            "ADMIN"
+        ],
+        unverified: false,
+        blocked: false,
+        admin: true,
+        editable: true,
+        rolesEditable: false,
+        name: "Administrator",
+        enabled: true,
+        username: "admin@example.com",
+        accountNonExpired: true,
+        accountNonLocked: true,
+        credentialsNonExpired: true
 }
+```
+The response will also have a `JSESSIONID` cookie, which must be sent in all subsequent calls. Browsers do it automatically.
