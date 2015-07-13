@@ -16,3 +16,30 @@ Its response will look as below
 }
 ```
 assuming no one has loggedin. If someone has logged in, it will look as below:
+```
+{
+    "loggedIn": {
+        id: 1,
+        email: "admin@example.com",
+        roles: [
+            "ADMIN"
+        ],
+        unverified: false,
+        blocked: false,
+        admin: true,
+        editable: true,
+        rolesEditable: false,
+        name: "Administrator",
+        enabled: true,
+        username: "admin@example.com",
+        accountNonExpired: true,
+        accountNonLocked: true,
+        credentialsNonExpired: true
+    },
+    "context": {
+        "reCaptchaSiteKey": "6LesIwcTAAAAAItmQumduVNtkzlk3Q-2Tf-jP1Ko",
+        "shared": {
+            "fooBar": "123..."
+        }
+    }
+}
