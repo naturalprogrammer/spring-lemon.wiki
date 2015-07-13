@@ -29,3 +29,6 @@ Trying to post wrong credentials will result in a _401 Unauthorized_ response wi
     "message":"Authentication Failed: Bad credentials"
 }
 ```
+### Remember Me
+Adding `rememberMe=true` parameter to the login request will return a cookie named `rememberMe` in the response. Using that cookie in a subsequent request will log the user in, irrespective of whether his earlier session is active.
+If the user does not log in within two weeks, _remember me_ expires. To change this time span, or the name of the parameter or cookie, you can override `LemonSpringSecurity.rememberMeServices` method. 
