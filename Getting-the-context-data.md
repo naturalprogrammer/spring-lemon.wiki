@@ -2,7 +2,8 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
 * the useful application properties like the _ReCaptcha site key_, and
 * data about the currently logged in user
 
-### Example response when no one is logged in
+### Example responses
+#### when no one is logged in
 ``` javascript
 {
     loggedIn: null,
@@ -15,7 +16,7 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
     }
 }
 ```
-### Example response when someone has logged in
+#### When someone is logged in
 ```javascript
 {
     loggedIn: {
