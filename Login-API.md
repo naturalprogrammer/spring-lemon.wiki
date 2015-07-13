@@ -20,3 +20,12 @@
 }
 ```
 The response will also have a `JSESSIONID` cookie, which must be sent in all subsequent calls. (Browsers do it automatically.)
+
+Trying to post wrong credentials will result in a _401 Unauthorized_ response with body like this:
+``` json
+{
+    "status":401,
+    "error":"Unauthorized",
+    "message":"Authentication Failed: Bad credentials"
+}
+```
