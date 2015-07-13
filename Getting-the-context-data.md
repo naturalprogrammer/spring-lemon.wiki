@@ -18,7 +18,7 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
 ### Example response when someone has logged in
 ```javascript
 {
-    "loggedIn": {
+    loggedIn: {
         id: 1,
         email: "admin@example.com",
         roles: [
@@ -36,7 +36,7 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
         accountNonLocked: true,
         credentialsNonExpired: true
     },
-    "context": {
+    context: {
         "reCaptchaSiteKey": "6LesIwcTAAAAAItmQumduVNtkzlk3Q-2Tf-jP1Ko",
         "shared": {
             "fooBar": "123..."
