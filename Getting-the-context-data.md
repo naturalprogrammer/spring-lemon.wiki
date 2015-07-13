@@ -46,10 +46,12 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
     }
 }
 ```
+
 ### How to include more properties
 To include a property, say `myCustom`, in the response, either
+
 1. have it as `lemon.properties.myCustom` in application properties, or
 2. override the `getContext` method of `LemonService`
 
-## How to include more user fields
+### How to include more user fields
 Override the `userForClient` method of `LemonService`
