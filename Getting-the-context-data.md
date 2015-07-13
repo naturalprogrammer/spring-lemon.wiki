@@ -3,7 +3,7 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
 * data about the currently logged in user
 
 ### Example responses
-#### when no one is logged in
+##### When no one is logged in
 ``` javascript
 {
     loggedIn: null,
@@ -16,7 +16,7 @@ Call `GET /api/core/context` at startup (or anytime) to fetch
     }
 }
 ```
-#### When someone is logged in
+##### When someone is logged in
 ```javascript
 {
     loggedIn: {
