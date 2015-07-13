@@ -19,4 +19,4 @@
         credentialsNonExpired: true
 }
 ```
-The response will also have a `JSESSIONID` cookie, which must be sent in all subsequent calls. Browsers do it automatically.
+The response will also have a `JSESSIONID` cookie, which must be sent in all subsequent calls. (Browsers do it automatically.)
