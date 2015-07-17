@@ -2,7 +2,7 @@ To create a new project and add Spring Lemon to it, follow these steps:
 
 ## Create a new Spring Boot project
 
-There are multiple ways to create a new Spring Boot project. If you are using _Spring Tool Suite (STS)_, you can use  the _Spring Starter Project Wizard_, which is available at _File -> New -> Spring Starter Project_. Fill in the following data there:
+As you know, there are multiple ways to create a new Spring Boot project. If you are using _Spring Tool Suite (STS)_, you can use  the _Spring Starter Project Wizard_, which is available at _File -> New -> Spring Starter Project_. Fill in the following data there:
 
 * _Name_: The name of your application, e.g. `lemon-demo`
 * _Type_: `Maven Project` (Or you can choose gradle as well)
