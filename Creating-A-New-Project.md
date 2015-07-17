@@ -1,5 +1,5 @@
 
-To create a new project and add Spring Lemon to it, follow the steps as below.
+To create a new project and add Spring Lemon to it, follow these steps:
 
 ## Create a new Spring Boot project
 
@@ -7,14 +7,14 @@ There are multiple ways to create a new Spring Boot project. If you are using _S
 
 * _Name_: The name of your application, e.g. `lemon-demo`
 * _Type_: `Maven Project` (Or you can choose gradle as well)
-* _Packaging_: `Jar`
+* _Packaging_: `Jar` (or `War` if you want War packaging)
 * _Java Version_: `1.8`
 * _Boot Version_: `1.3` (IMPORTANT: Any other version of Spring Boot will not be compatible with the latest version of Spring Lemon, which is 0.7.1)
 * _Group_: The group name, e.g. `com.naturalprogrammer.spring`
 * _Artifact_: The artifact name, e.g. `lemon-demo`
 * _Description_: A one line description about your application
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
-* _Styles_: Select whatever dependencies you need in your project, e.g. `Web` and `JPA`
+* _Styles_: Select a couple of dependencies for your project, e.g. `Web` and `JPA`
 
 Then, click _Next_, and then _Finish_ to create the project.
 
@@ -50,10 +50,14 @@ Once it is imported, right click on the project, and then do _Debug As -> Maven 
 
 ### Clean up your project
 
-If you look at both the `pom.xml` files of your project and Spring Lemon, you will see many common dependencies, e.g. `spring-boot-starter-web`. Delete those repetitions from your `pom.xml`. They will anyway be transitively included, because your project depends on `spring-lemon`.
+If you look at the `pom.xml` files of your project and Spring Lemon, you will see many common dependencies, e.g. `spring-boot-starter-web`. Delete those repetitions from your `pom.xml`. They will anyway be transitively included, because your project depends on `spring-lemon`.
 
 ### Add Spring Lemon in your build path
 
-You have already added `spring-lemon` to your `pom.xml`. That is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code, and so, adding it to your build path as well would be helpful. To do so, if you are using STS, open the _Java Build Path_ wizard by right clicking on the project and clicking on _Build Path -> Configure build Path_. Go to the _Projects_ tab there, click on the _Add_ button, and add the `spring-lemon` project.
+You have already added `spring-lemon` to your `pom.xml`. That is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code, and so, adding it to your build path as well would be helpful.
 
-Your new project is now set up!
+If you are using STS, follwo these steps to do so:
+
+1. Right click on your project and click on _Build Path -> Configure build Path_.
+1. It will open the _Java Build Path_ wizard. Go to the _Projects_ tab there.
+1. Click on the _Add_ button, and add the `spring-lemon` project.
