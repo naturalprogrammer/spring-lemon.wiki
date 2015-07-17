@@ -54,9 +54,9 @@ If you look at the `pom.xml` files of your project and Spring Lemon, you will se
 
 ### Add Spring Lemon in your build path
 
-You have already added `spring-lemon` to your `pom.xml`. That is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code, and so, adding it to your build path as well would be helpful.
+You have already added `spring-lemon` to your `pom.xml`. That is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code. So, adding it to your build path would be helpful.
 
-If you are using STS, follwo these steps to do so:
+To do so, if you are using STS, follow these steps:
 
 1. Right click on your project and click on _Build Path -> Configure build Path_.
 1. It will open the _Java Build Path_ wizard. Go to the _Projects_ tab there.
