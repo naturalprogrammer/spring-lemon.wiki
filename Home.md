@@ -6,7 +6,7 @@ How about someone writing this code as a configurable and extensible library, wh
 
 Welcome to Spring Lemon. It has all the essential configurations, patterns, base classes and utilities for developing a REST API using Spring Boot. It also has a production-ready extensible user module with features like sign up, sign in, validate email, change password, etc.
 
-For most of the applications, Spring Lemon can be used without or with a little configuration. But, if you don't find it suitable for your application, feel free to fork it, or just roll out your own library by learning its patterns and practices. Better yet, be a contributor to this library!
+Most applications can use Spring Lemon straightaway, with some simple configurations. But, if you don't find it suitable for your application, feel free to fork it, or just roll out your own library by learning its patterns and practices. Better yet, be a contributor to this library!
 
 1. Getting Started
 1. Getting Started API Documentation
