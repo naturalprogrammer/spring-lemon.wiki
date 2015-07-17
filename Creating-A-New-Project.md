@@ -9,7 +9,7 @@ There are multiple ways to create a new Spring Boot project. If you are using _S
 * _Type_: `Maven Project` (Or you can choose gradle as well)
 * _Packaging_: `Jar`
 * _Java Version_: `1.8`
-* _Boot Version_: `1.3` (IMPORTANT: Any other version of Spring Boot will not be compatible with Spring Lemon)
+* _Boot Version_: `1.3` (IMPORTANT: Any other version of Spring Boot will not be compatible with the latest version of Spring Lemon, which is 0.7.1)
 * _Group_: The group name, e.g. `com.naturalprogrammer.spring`
 * _Artifact_: The artifact name, e.g. `lemon-demo`
 * _Description_: A one line description about your application
@@ -19,8 +19,6 @@ There are multiple ways to create a new Spring Boot project. If you are using _S
 Then, click _Next_, and then _Finish_ to create the project.
 
 ## Add Spring Lemon
-
-Let's now add Spring Lemon to your project.
 
 ### Add it as a dependency
 
@@ -46,16 +44,16 @@ git clone --depth 1 --branch 0.7.1 https://github.com/naturalprogrammer/spring-l
 ```
 It will create a `spring-lemon` sub-directory and fetch the source code of Spring Lemon into it.
 
-Now, import it into your IDE workspace. If you are using _STS_, you can use the _File -> Import -> Maven -> Existing Maven Project_ wizard.
+Next, import it into your IDE's workspace. If you are using _STS_, you can use _File -> Import -> Maven -> Existing Maven Project_.
 
-Once it is imported, install it to your local maven repository by right clicking on the project, and then doing _Debug As -> Maven Install_.
+Once it is imported, right click on the project, and then do _Debug As -> Maven Install_ to install it to your local maven repository.
 
 ### Clean up your project
 
-If you look at the `pom.xml` files of your project and Spring Lemon, you will see many common dependencies, e.g. `spring-boot-starter-web`. Delete those repetitions from your `pom.xml`. They will anyway be transitively included, because your project depends on `spring-lemon`.
+If you look at both the `pom.xml` files of your project and Spring Lemon, you will see many common dependencies, e.g. `spring-boot-starter-web`. Delete those repetitions from your `pom.xml`. They will anyway be transitively included, because your project depends on `spring-lemon`.
 
 ### Add Spring Lemon in your build path
 
-Adding `spring-lemon` to your `pom.xml`, which you have already done, is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code, and so it is helpful to add it to your build path. To do so, if you are using STS, open the _Java Build Path_ wizard by right clicking on the project and clicking on _Build Path -> Configure build Path_. Go to the _Projects_ tab there, click on the _Add..._ button and add the `spring-lemon` project.
+You have already added `spring-lemon` to your `pom.xml`. That is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code, and so, adding it to your build path as well would be helpful. To do so, if you are using STS, open the _Java Build Path_ wizard by right clicking on the project and clicking on _Build Path -> Configure build Path_. Go to the _Projects_ tab there, click on the _Add_ button, and add the `spring-lemon` project.
 
 Your new project is now set up!
