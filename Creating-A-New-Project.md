@@ -1,4 +1,3 @@
-
 To create a new project and add Spring Lemon to it, follow these steps:
 
 ## Create a new Spring Boot project
