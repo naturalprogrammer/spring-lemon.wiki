@@ -5,22 +5,22 @@ To create a new project and add Spring Lemon to it, follow the steps as below.
 
 There are multiple ways to create a new Spring Boot project. If you are using _Spring Tool Suite (STS)_, you can use  the _Spring Starter Project Wizard_, which is available at _File -> New -> Spring Starter Project_. Fill in the following data there:
 
-* Name: The name of your application, e.g. `lemon-demo`
-* Type:	`Maven Project` (Or you can choose gradle as well)
-* Packaging: `Jar`
-* Java Version: `1.8`
-* Boot Version: `1.3` (IMPORTANT: Any other version of Spring Boot will not be compatible with Spring Lemon)
-* Group: The group name, e.g. `com.naturalprogrammer.spring`
-* Artifact: The artifact name, e.g. `lemon-demo`
-* Description: A one line description about your application
-* Package Name: Could be something like `com.naturalprogrammer.spring.lemondemo`
-* Styles: Select whatever dependencies you need in your project, e.g. `Web` and `JPA`
+* _Name_: The name of your application, e.g. `lemon-demo`
+* _Type_: `Maven Project` (Or you can choose gradle as well)
+* _Packaging_: `Jar`
+* _Java Version_: `1.8`
+* _Boot Version_: `1.3` (IMPORTANT: Any other version of Spring Boot will not be compatible with Spring Lemon)
+* _Group_: The group name, e.g. `com.naturalprogrammer.spring`
+* _Artifact_: The artifact name, e.g. `lemon-demo`
+* _Description_: A one line description about your application
+* _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
+* _Styles_: Select whatever dependencies you need in your project, e.g. `Web` and `JPA`
 
 Then, click _Next_, and then _Finish_ to create the project.
 
 ## Add Spring Lemon
 
-Now that your new project is created, let's add Spring Lemon to it.
+Let's now add Spring Lemon to your project.
 
 ### Add it as a dependency
 
@@ -40,6 +40,22 @@ Spring Lemon is a standard maven JAR, and so this should be enough to add it to 
 
 ### Import Spring Lemon project
 
+Open a command prompt, go to your workspace (or any other folder you like), and run the following command:
+``` cmd
+git clone --depth 1 --branch 0.7.1 https://github.com/naturalprogrammer/spring-lemon.git
+```
+It will create a `spring-lemon` sub-directory and fetch the source code of Spring Lemon into it.
 
+Now, import it into your IDE workspace. If you are using _STS_, you can use the _File -> Import -> Maven -> Existing Maven Project_ wizard.
 
-Once it is hosted in the central repository, 
+Once it is imported, install it to your local maven repository by right clicking on the project, and then doing _Debug As -> Maven Install_.
+
+### Clean up your project
+
+If you look at the `pom.xml` files of your project and Spring Lemon, you will see many common dependencies, e.g. `spring-boot-starter-web`. Delete those repetitions from your `pom.xml`. They will anyway be transitively included, because your project depends on `spring-lemon`.
+
+### Add Spring Lemon in your build path
+
+Adding `spring-lemon` to your `pom.xml`, which you have already done, is sufficient to get you going. But sometimes you may want to browse or debug Spring Lemon's source code, and so it is helpful to add it to your build path. To do so, if you are using STS, open the _Java Build Path_ wizard by right clicking on the project and clicking on _Build Path -> Configure build Path_. Go to the _Projects_ tab there, click on the _Add..._ button and add the `spring-lemon` project.
+
+Your new project is now set up!
