@@ -46,14 +46,14 @@ Fill in the following data there:
 
 Leave other fields to defaults.
 
-2. Add Spring Lemon Dependency
+## 2. Add Spring Lemon Dependency
 Add to your pom.xml (or build.gradle) the following repository and dependency:
-
+``` xml
 <repositories>
   ...
   <repository>
       <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
+      <url>https://jitpack.io</url>
   </repository>
 </repositories>
 
@@ -62,6 +62,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer</groupId>
         <artifactId>spring-lemon</artifactId>
-        <version>0.12.0</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.M1</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 <dependencies>
+```
