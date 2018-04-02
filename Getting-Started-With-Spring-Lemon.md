@@ -40,9 +40,9 @@ Fill in the following data there:
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
 * _Boot Version_: Choose a version later than or equal to 2.0.0.RELEASE. We have tested it with 2.0.0.RELEASE.
 * _Dependencies_:
- * _Database_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
- * _Core_: Optionally `DevTools`
- * No need to include `Security`, `JPA`, `Mail` and `Web`; those would be transitively included by Spring Lemon.
+    * _Database_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
+    * _Core_: Optionally `DevTools`
+    * No need to include `Security`, `JPA`, `Mail` and `Web`; those would be transitively included by Spring Lemon.
 
 Leave other fields to defaults.
 
