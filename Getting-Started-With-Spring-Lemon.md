@@ -7,14 +7,14 @@ _Spring Lemon_ is a library containing the essential configurations and code nee
 
 You can know more about Spring Lemon [here](https://github.com/naturalprogrammer/spring-lemon).
 
-## What this guide is about
+## About this guide
 In this guide, we are going to walk through developing an example RESTful JSON Web Service using Spring Lemon. The finished application would be similar to the [Lemon Demo](https://github.com/naturalprogrammer/lemon-demo) application. For seeing it in action, you can use the [Demo Angular 1.x front-end](https://github.com/naturalprogrammer/lemon-demo-angular1) application.
 
 ## Prerequisites
-To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. These are well covered in module I and II of our Spring Framework for the Real World – Beginner to Expert course.
+To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. These are well covered in module I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
 
-Getting updates
-Spring Lemon is a highly active project, and so is this book. Don't forget to click the Subscribe button on this page to get update notifications!
+## Getting updates
+Spring Lemon is a highly active project, and so is this guide. Do [subscribe](https://gumroad.com/naturalprogrammer) to receive updates!
 
 Help and Support
 Community help is available at stackoverflow.com, under the spring-lemon tag. Do not forget to tag your questions with spring-lemon.
