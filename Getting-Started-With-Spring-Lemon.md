@@ -77,14 +77,9 @@ Rename `application.properties` inside your `src/main/resources` folder to `appl
 # Spring related properties
 spring:
 
-  jpa.hibernate.ddl-auto: update
-  jpa:
-    hibernate:
-      use-new-id-generator-mappings: false
-  datasource:
-    url: jdbc:mysql://localhost:3306/lemon?useSSL=false
-    username: lemon
-    password: lemon
+  # database settings
+  jpa.database: HSQL
+
   security:
     oauth2:
       client:
@@ -155,14 +150,19 @@ server.servlet.session.persistent: false
 
 Notice above the following:
 
-You may like to use a persistent database instead of HSQL. In such case, you'll need to create a database and replace the datasource details with yours. The following is an example Postgres configuration:
-# database settings
-jpa.hibernate.ddl-auto: create-drop
-datasource:
-  url: jdbc:postgresql://localhost:5432/lemon
-  username: lemon
-  password: lemon
-The CORS allowed-origins property is needed if you plan to have web clients (e.g. an AngularJS client) hosted cross origin.
+1. You may like to use a persistent database instead of HSQL. In such case, you'll need to create a database and replace the datasource details with yours. The following is an example Postgres configuration:
+
+```
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+      use-new-id-generator-mappings: false
+  datasource:
+    url: jdbc:mysql://localhost:3306/lemon?useSSL=false
+    username: lemon
+    password: lemon
+```
+1. The CORS allowed-origins property is needed if you plan to have web clients (e.g. an AngularJS client) hosted cross origin.
 By providing recaptcha sitekey and secretkey, we tell Spring Lemon to support Google reCAPTCHA validation. If you don't provide these properties, captcha validation won't be supported. The sitekey and secretkey given above would work only at localhost. You should replace those with your keys in production.
 By providing the facebook and google remote OAuth2 resources, we tell Spring Lemon to support google and facebok signup/in. The clientId and clientSecret values given above would work only at localhost. You should replace those with your keys in production.
 The application-url property provides the base url of your web front-end (e.g. an AngularJS application). The default value is http://localhost:9000 (so setting it was actually redundant).
