@@ -104,6 +104,9 @@ logging:
 
 lemon:
 
+  # application-url: http://localhost:9000
+  # oauth2-authentication-success-url: http://localhost:9000/social-login-success?token=
+
   # First ADMIN user
   admin:
     username: admin@example.com
@@ -122,8 +125,11 @@ lemon:
     sitekey: 6LdwxRcUAAAAABkhOGWQXhl9FsR27D5YUJRuGzx0
     secretkey: 6LdwxRcUAAAAADaG0Eo1qkYCco15cnngiBoBt2IO
   
-  # An aes-128-cbc key generated at https://asecuritysite.com/encryption/keygen (take the "key" field)
-  jwt.secret: 841D8A6C80CBA4FCAD32D5367C18C53B
+  jwt:
+    # An aes-128-cbc key generated at https://asecuritysite.com/encryption/keygen (take the "key" field)
+    secret: 841D8A6C80CBA4FCAD32D5367C18C53B
+    # expiration-millis: 864000000 # 10 days
+    # short-lived-millis: 120000   # two minutes
 
   # Properties to be passed to client
   shared:
@@ -169,7 +175,8 @@ Notice above the following:
 1. When an application is installed, it's helpful to have its database initialized with an ADMIN user. The `admin.username` and `admin.password` become the credentials of that first administrator. At application startup, Spring Lemon will check if that user exists. If not, the user will be created, with ADMIN rights.
 1. `jwt.secret` is used for signing and encrypting JWT tokens. Spring Lemon uses Nimbus [JWE tokens with shared key](https://connect2id.com/products/nimbus-jose-jwt/examples/jwe-with-shared-key).
 1. `jwt.expiration-millis` tells how many milliseconds the JWT tokens would be valid. Default is `864000000` (10 days)
-1. `jwt.
+1. `jwt.short-lived-millis` tells how many milliseconds shortlived tokens should be valid. Default is `120000` (2 minutes)
+
 ## Sending Emails
 Spring Lemon comes with a MailSender service for sending emails. To configure that to use a real mail sending platform like GMail, add the following to application.yml:
 
