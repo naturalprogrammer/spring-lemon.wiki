@@ -178,13 +178,13 @@ Notice above the following:
 1. `jwt.short-lived-millis` tells how many milliseconds shortlived tokens should be valid. Default is `120000` (2 minutes)
 
 ## Sending Emails
-Spring Lemon comes with a MailSender service for sending emails. To configure that to use a real mail sending platform like GMail, add the following to application.yml:
-
+Spring Lemon comes with a `MailSender` service for sending emails. To configure that to use an SMTP mail sending platform like GMail, add the following to `application.yml`:
+```
 spring:
   mail:
     host: smtp.gmail.com
     username: xxxxxx@gmail.com
-    password = xxxxxx
+    password: xxxxxx
 
     properties:
       mail:
@@ -195,14 +195,16 @@ spring:
             port: 465
             class: javax.net.ssl.SSLSocketFactory
             fallback: false
-The above configuration works with Gmail, provided you have enabled Google 2-step Verification, and the password is an application password. The properties might differ for other services.
+```
+The above configuration works with GMail, provided you have enabled [Google 2-step Verification](https://www.google.com/landing/2step/), and the password is an [application password](https://support.google.com/accounts/answer/185833?hl=en). The properties might differ for other SMTP services.
 
-If you skip the above configuration, Spring Lemon will just write the email verification and forgot password mails onto the log, which may be fine for a demo.
+If you skip the above configuration, Spring Lemon will just write the _email verification_ and _forgot password_ mails onto the log, which may be fine for a demo.
 
-Spring Lemon flags
-Spring Lemon provides some flags to disable certain of its features. Defaults would be fine for most of the applications. But, just to give you an example, if your API is not going to be used in browsers, add the following property to application.yml:
+## Spring Lemon flags
+Spring Lemon provides some flags to enable/disable certain of its features. Defaults would be fine for most of the applications. But, just to give you an example, if you want to enable JSON vulnerablity protection, add the following property to `application.yml`:
 
-lemon.enabled.json-prefix: false
-This will disable the protection against JSON vulnerability.
+```
+lemon.enabled.json-prefix: true
+```
 
-To know about all the Spring Lemon configuration options and flags, refer the documentation and resources.
+Refer [documentation and resources](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources) to know about all the Spring Lemon configuration options and flags.
