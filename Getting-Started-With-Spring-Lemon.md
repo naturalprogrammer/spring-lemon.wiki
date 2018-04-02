@@ -161,14 +161,16 @@ Notice above the following:
       username: lemon
       password: lemon
     ```
-1. The CORS allowed-origins property is needed if you plan to have web clients (e.g. an AngularJS client) hosted cross origin.
-By providing recaptcha sitekey and secretkey, we tell Spring Lemon to support Google reCAPTCHA validation. If you don't provide these properties, captcha validation won't be supported. The sitekey and secretkey given above would work only at localhost. You should replace those with your keys in production.
-By providing the facebook and google remote OAuth2 resources, we tell Spring Lemon to support google and facebok signup/in. The clientId and clientSecret values given above would work only at localhost. You should replace those with your keys in production.
-The application-url property provides the base url of your web front-end (e.g. an AngularJS application). The default value is http://localhost:9000 (so setting it was actually redundant).
-The oauth2-authentication-success-url property provides the URL to redirect the user to after successful facebook/google signin. The default value is http://localhost:9000/social-login-success (so, setting it was actually redundant).
-remember-me-key: someSecret is needed to provide a secret password for encrypting Spring Security remember-me tokens.
-When an application is installed, it's helpful to have its database initialized with an ADMIN user. The lemon.admin.username and lemon.admin.password become the credentials of that first administrator. At application startup, Spring Lemon will check if that user exists. If not, the user will be created, with ADMIN rights.
-Sending Emails
+1. The CORS `allowed-origins` property is needed if you plan to have web clients (e.g. an AngularJS client) hosted cross origin.
+1. By providing recaptcha `sitekey` and `secretkey`, we tell Spring Lemon to support [Google reCAPTCHA](https://www.google.com/recaptcha/intro/) validation. If you don't provide these properties, captcha validation won't be supported. The `sitekey` and `secretkey` given above would work only at _localhost_. You should replace those with your keys in production.
+1. See how facebook and google OAuth2 clients are configured. That tells Spring Lemon to support google and facebook signup/in. The `client-id` and `client-secret` values given above would work only at localhost. You should replace those with your keys in production.
+1. The `application-url` property provides the base url of your web front-end (e.g. an AngularJS application). The default value is `http://localhost:9000`.
+1. The `oauth2-authentication-success-url` property is used for building the URL to redirect the user to after successful facebook/google sign in. The default value is `http://localhost:9000/social-login-success?token=`.
+1. When an application is installed, it's helpful to have its database initialized with an ADMIN user. The `admin.username` and `admin.password` become the credentials of that first administrator. At application startup, Spring Lemon will check if that user exists. If not, the user will be created, with ADMIN rights.
+1. `jwt.secret` is used for signing and encrypting JWT tokens. Spring Lemon uses Nimbus [JWE tokens with shared key](https://connect2id.com/products/nimbus-jose-jwt/examples/jwe-with-shared-key).
+1. `jwt.expiration-millis` tells how many milliseconds the JWT tokens would be valid. Default is `864000000` (10 days)
+1. `jwt.
+## Sending Emails
 Spring Lemon comes with a MailSender service for sending emails. To configure that to use a real mail sending platform like GMail, add the following to application.yml:
 
 spring:
