@@ -150,18 +150,18 @@ server.servlet.session.persistent: false
 
 Notice above the following:
 
-1. You may like to use a persistent database instead of HSQL. In such case, you'll need to create a database and replace the datasource details with yours. The following is an example Postgres configuration:
+1. You may like to use a persistent database instead of HSQL. In such case, you'll need to create a database and replace the datasource details with yours. The following is an example MySQL configuration:
 
-```
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-      use-new-id-generator-mappings: false
-  datasource:
-    url: jdbc:mysql://localhost:3306/lemon?useSSL=false
-    username: lemon
-    password: lemon
-```
+  ```
+    jpa:
+      hibernate:
+        ddl-auto: create-drop
+        use-new-id-generator-mappings: false
+    datasource:
+      url: jdbc:mysql://localhost:3306/lemon?useSSL=false
+      username: lemon
+      password: lemon
+  ```
 1. The CORS allowed-origins property is needed if you plan to have web clients (e.g. an AngularJS client) hosted cross origin.
 By providing recaptcha sitekey and secretkey, we tell Spring Lemon to support Google reCAPTCHA validation. If you don't provide these properties, captcha validation won't be supported. The sitekey and secretkey given above would work only at localhost. You should replace those with your keys in production.
 By providing the facebook and google remote OAuth2 resources, we tell Spring Lemon to support google and facebok signup/in. The clientId and clientSecret values given above would work only at localhost. You should replace those with your keys in production.
