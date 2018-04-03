@@ -214,7 +214,7 @@ lemon.enabled.json-prefix: true
 
 Refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course to know about all the Spring Lemon configuration options and flags.
 
-# Providing validation messages
+## Providing validation messages
 
 Spring Lemon uses _I18n_ error messages when validating the input parameters. Hence, create a file named `ValidationMessages.properties` inside `src\main\resources`, and paste the following into that:
 
@@ -230,7 +230,7 @@ com.naturalprogrammer.spring.invalid.password.size: Password must be between {mi
 com.naturalprogrammer.spring.different.passwords: Passwords do not match
 com.naturalprogrammer.spring.blank.password: Password needed
 ```
-# Providing other I18n messages
+## Providing other I18n messages
 
 Apart from the validation messages, Spring Lemon also uses some other I18n messages. Provide those in `messages.properties` inside _src\main\resources_, as below:
 
@@ -319,7 +319,7 @@ public interface UserRepository extends AbstractUserRepository<User, Long> {
 }
 ```
 # Customizing the user module
-Whatever we have coded so far is already a complete API with a great user module - you can try running that. But, its users have only `email` and `password`, and no `name`. So, let's add a `name` field.
+Whatever we have coded so far is already a complete API with a great user module. But, its users have only `email` and `password`, and no `name`! So, let's add a `name` field.
 
 ## Adding a name to the User entity
 
@@ -353,34 +353,34 @@ blank.name: Name required
 ```
 Spring Lemon stores loggedin-user data in a `UserDto` object. To add our `name` field to that, add some more lines in `User`:
 ``` java
-	public static class Tag implements Serializable {
+    public static class Tag implements Serializable {
 		
-		private static final long serialVersionUID = -2129078111926834670L;
+	private static final long serialVersionUID = -2129078111926834670L;
 
-		private String name;
+	private String name;
 
-		public String getName() {
-			return name;
-		}
-
-		public void setName(String name) {
-			this.name = name;
-		}
+	public String getName() {
+	    return name;
 	}
 
-	@Override
-	public Tag toTag() {
-		
-		Tag tag = new Tag();
-		tag.setName(name);
-		return tag;
+	public void setName(String name) {
+            this.name = name;
 	}
+    }
+
+    @Override
+    public Tag toTag() {
+		
+	Tag tag = new Tag();
+	tag.setName(name);
+	return tag;
+    }
 ```
 For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 
 ## Extracting name from Google, Facebook
 
-For extracting name when a user does Google or Facebook signup, add the following lines to `MyService` that we had coded previously:
+For extracting name when a user does Google or Facebook signup, add the following lines to `MyService` that we coded previously:
 
 ``` java
     @Override
@@ -407,7 +407,7 @@ For extracting name when a user does Google or Facebook signup, add the followin
 ```
 ## Updating name
 
-For adding the `name` field when updating profile, add the following method to `MyService`:
+For updating name when updating profile, add the following method to `MyService`:
 
 ``` java
     @Override
@@ -440,13 +440,19 @@ protected User createAdminUser() {
     return user;
 }
 ```
-> If you are using a persistent database and tried running the application in the last section, the ADMIN user would already have been created in your local database. Unless that's deleted, the above code wouldn't be run by Spring Lemon, and so the name of the ADMIN user won't be set.
+> If you are using a persistent database and tried running the application previously, the ADMIN user would already have been created in your local database. Unless that's deleted, the above code wouldn't be run by Spring Lemon, and so the name of the ADMIN user won't be set.
 
 # Your application is complete!
 
 This completes your application! [Here](https://documenter.getpostman.com/view/305915/lemondemo/RVnPL46k
 ) is the documentation of the API that you have just developed. This API can be used from single page JavaScript applications or any consumer. In fact, we have created a [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1), which you can use to test your API out.
 
-Note: Check our [Lemon Demo Application](https://github.com/naturalprogrammer/lemon-demo), which is quite similar to the one you just developed, but additionally has automated tests.
+# Next Steps
+1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/lemondemo/RVnPL46k
+) or the [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1).
+1. Check our [Lemon Demo Application](https://github.com/naturalprogrammer/lemon-demo), which is quite similar to the one we just developed, but additionally has automated tests.
+1. Go through our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
+1. Ask questions at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon) (use `spring-lemon` tag), [submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement (please check first that the issue isn't already reported earlier), or [seek for professional help](http://www.naturalprogrammer.com/consulting/).
+1. Be a committer! Mail to info at naturalprogrammer dot com.
 
 
