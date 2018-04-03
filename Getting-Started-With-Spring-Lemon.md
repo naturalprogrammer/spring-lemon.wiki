@@ -21,7 +21,7 @@ Spring Lemon is a highly active project, and so is this guide. Do [subscribe](ht
 1. Community help is available at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon), under the `spring-lemon` tag. Do not forget to tag your questions with `spring-lemon`.
 1. [Submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement in Spring Lemon or in this guide. Please check first that the issue isn't already reported earlier.
 1. Training and professional help is provided by [naturalprogrammer.com](http://www.naturalprogrammer.com/consulting/).
-1. Before seeking help, you may like to go through our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course. That covers Spring Lemon in depth. Whether you use Spring Lemon or not, that course would make you a Real-World Spring expert -- we'd highly recommend that to any Spring developer.
+1. Before seeking help, you may like to go through our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course. That covers Spring Lemon in depth. Whether you use Spring Lemon or not, that course would make you a Real-World Spring expert - we'd highly recommend that to any Spring developer.
 
 # Creating A New Project
 Follow these steps to create a new project and add Spring Lemon to it.
@@ -43,7 +43,7 @@ Fill in the following data there:
 * _Dependencies_:
     * _Database_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
     * _Core_: Optionally `DevTools`
-    * No need to include `Security`, `JPA`, `Mail` and `Web`; those would be transitively included by Spring Lemon.
+    * No need to include other dependencies, e.g. `Security`, `JPA`, `Mail` or `Web`; those would be transitively included by Spring Lemon.
 
 Leave other fields to defaults.
 
@@ -309,7 +309,7 @@ public class MyService extends LemonService<User, Long> {
     }
 }
 ```
-`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section. For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
+`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section, and more details are discussed in our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 
 ## AbstractUserRepository
 Finally, you need to extend Spring Lemon's `AbstractUserRepository`, as below:
@@ -318,3 +318,5 @@ public interface UserRepository extends AbstractUserRepository<User, Long> {
 
 }
 ```
+# Customizing the user module
+Whatever we have coded so far is already a complete API with a great user module - you can try running that. But, its users have only `email` and `password`, and no `name`. So, let's add a `name` field in User.
