@@ -371,6 +371,78 @@ Spring Lemon stores loggedin-user data in a `UserDto` object. To add our `name` 
 		tag.setName(name);
 		return tag;
 	}
-``` 
-
+```
 For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
+
+## Extracting name from Google, Facebook
+
+For extracting name when a user does Google or Facebook signup, add the following lines to `MyService` that we had coded previously:
+
+``` java
+    @Override
+    public void fillAdditionalFields(String registrationId, User user, Map<String, Object> attributes) {
+    	
+    	String nameKey;
+    	
+    	switch (registrationId) {
+    		
+    	case "facebook":
+    		nameKey = StandardClaimNames.NAME;
+    		break;
+    		
+    	case "google":
+		nameKey = StandardClaimNames.NAME;
+		break;
+			
+	default:
+		throw new UnsupportedOperationException("Fetching name from " + registrationId + " login not supprrted");
+    	}
+    	
+    	user.setName((String) attributes.get(nameKey));
+    }
+```
+## Updating name
+
+For adding the `name` field when updating profile, add the following method to `MyService`:
+
+``` java
+    @Override
+    protected void updateUserFields(User user, User updatedUser, UserDto<Long> currentUser) {
+
+        super.updateUserFields(user, updatedUser, currentUser);
+
+        user.setName(updatedUser.getName());
+
+        LemonUtils.afterCommit(() -> {
+            if (currentUser.getId().equals(user.getId()))
+                currentUser.setTag(user.toTag());
+        });
+    }
+```
+
+As you see, the super method would be called first. Then, the name would be updated. Finally, if a user is updating his own profile, Spring Security's principal would also be updated.
+
+[Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) covers it in details. Also, a good way to get more familiar with Spring Lemon is to browse its source code. For example, if you are using STS, pressing F3 while your mouse is over super.`updateUserFields`(...) will show you its source code.
+
+## Adding `name` to the first admin user
+
+If you remember, we told you that an ADMIN user is added at application startup if it doesn't already exist. To give it a name, add the following lines to `MyService`:
+``` java
+@Override
+protected User createAdminUser() {
+
+    User user = super.createAdminUser(); 
+    user.setName("Administrator");
+    return user;
+}
+```
+> If you are using a persistent database and tried running the application in the last section, the ADMIN user would already have been created in your local database. Unless that's deleted, the above code wouldn't be run by Spring Lemon, and so the name of the ADMIN user won't be set.
+
+# Your application is complete!
+
+This completes your application! [Here](https://documenter.getpostman.com/view/305915/lemondemo/RVnPL46k
+) is the documentation of the API that you have just developed. This API can be used from single page JavaScript applications or any consumer. In fact, we have created a [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1), which you can use to test your API out.
+
+Note: Check our [Lemon Demo Application](https://github.com/naturalprogrammer/lemon-demo), which is quite similar to the one you just developed, but additionally has automated tests.
+
+
