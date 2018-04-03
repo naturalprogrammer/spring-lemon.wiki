@@ -319,4 +319,58 @@ public interface UserRepository extends AbstractUserRepository<User, Long> {
 }
 ```
 # Customizing the user module
-Whatever we have coded so far is already a complete API with a great user module - you can try running that. But, its users have only `email` and `password`, and no `name`. So, let's add a `name` field in User.
+Whatever we have coded so far is already a complete API with a great user module - you can try running that. But, its users have only `email` and `password`, and no `name`. So, let's add a `name` field.
+
+## Adding a name to the User entity
+
+Add the following lines to the `User` class that we had coded previously:
+
+```java
+    public static final int NAME_MIN = 1;
+    public static final int NAME_MAX = 50;
+
+    @JsonView(SignupInput.class)
+    @NotBlank(message = "{blank.name}", groups = {SignUpValidation.class, UpdateValidation.class})
+    @Size(min=NAME_MIN, max=NAME_MAX, groups = {SignUpValidation.class, UpdateValidation.class})
+    @Column(nullable = false, length = NAME_MAX)
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+```
+Note the following:
+1. `@JsonView(SignupInput.class)` tells Spring Lemon to recognize this field when signing up.
+1.  `groups = {SignUpValidation.class, UpdateValidation.class}` tells Spring Lemon to apply the validation while signing up or updating profile.
+
+Spring Lemon stores loggedin-user data in a `UserDto` object. To add our `name` field to that, add some more lines in `User`:
+``` java
+	public static class Tag implements Serializable {
+		
+		private static final long serialVersionUID = -2129078111926834670L;
+
+		private String name;
+
+		public String getName() {
+			return name;
+		}
+
+		public void setName(String name) {
+			this.name = name;
+		}
+	}
+
+	@Override
+	public Tag toTag() {
+		
+		Tag tag = new Tag();
+		tag.setName(name);
+		return tag;
+	}
+``` 
+
+For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
