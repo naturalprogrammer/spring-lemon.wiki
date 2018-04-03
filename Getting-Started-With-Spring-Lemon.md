@@ -11,7 +11,7 @@ You can know more about Spring Lemon [here](https://github.com/naturalprogrammer
 In this guide, we are going to walk through developing an example RESTful JSON Web Service using Spring Lemon. The finished application would be similar to the [Lemon Demo](https://github.com/naturalprogrammer/lemon-demo) application. For seeing it in action, you can use the [Demo Angular 1.x front-end](https://github.com/naturalprogrammer/lemon-demo-angular1) application.
 
 ## Prerequisites
-To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. These are well covered in module I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
+To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. If you want to learn these first, we'd highly recommend modules I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
 
 ## Getting updates
 Spring Lemon is a highly active project, and so is this guide. Do [subscribe](https://gumroad.com/naturalprogrammer) to receive updates!
@@ -20,7 +20,8 @@ Spring Lemon is a highly active project, and so is this guide. Do [subscribe](ht
 1. Links to documentation and resources are available [here](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources).
 1. Community help is available at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon), under the `spring-lemon` tag. Do not forget to tag your questions with `spring-lemon`.
 1. [Submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement in Spring Lemon or in this guide. Please check first that the issue isn't already reported earlier.
-1. Training and professional help is provided by [naturalprogrammer.com](http://www.naturalprogrammer.com/).
+1. Training and professional help is provided by [naturalprogrammer.com](http://www.naturalprogrammer.com/consulting/).
+1. Before seeking help, you may like to go through our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course. That covers Spring Lemon in depth. Whether you use Spring Lemon or not, that course would make you a Real-World Spring expert -- we'd highly recommend that to any Spring developer.
 
 # Creating A New Project
 Follow these steps to create a new project and add Spring Lemon to it.
@@ -177,6 +178,8 @@ Notice above the following:
 1. `jwt.expiration-millis` tells how many milliseconds the JWT tokens would be valid. Default is `864000000` (10 days)
 1. `jwt.short-lived-millis` tells how many milliseconds shortlived tokens should be valid. Default is `120000` (2 minutes)
 
+More details are covered in our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
+
 ## Sending Emails
 Spring Lemon comes with a `MailSender` service for sending emails. To configure that to use an SMTP mail sending platform like GMail, add the following to `application.yml`:
 ```
@@ -200,6 +203,8 @@ The above configuration works with GMail, provided you have enabled [Google 2-st
 
 If you skip the above configuration, Spring Lemon will just write the _email verification_ and _forgot password_ mails onto the log, which may be fine for a demo.
 
+Spring Lemon also allows you to configure a MailSender based on non-SMTP services, e.g. AWS SES. Details are covered in our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
+
 ## Spring Lemon flags
 Spring Lemon provides some flags to enable/disable certain of its features. Defaults would be fine for most of the applications. But, just to give you an example, if you want to enable JSON vulnerablity protection, add the following property to `application.yml`:
 
@@ -207,9 +212,9 @@ Spring Lemon provides some flags to enable/disable certain of its features. Defa
 lemon.enabled.json-prefix: true
 ```
 
-Refer [documentation and resources](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources) to know about all the Spring Lemon configuration options and flags.
+Refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course to know about all the Spring Lemon configuration options and flags.
 
-## Providing validation messages
+# Providing validation messages
 
 Spring Lemon uses _I18n_ error messages when validating the input parameters. Hence, create a file named `ValidationMessages.properties` inside `src\main\resources`, and paste the following into that:
 
@@ -225,7 +230,7 @@ com.naturalprogrammer.spring.invalid.password.size: Password must be between {mi
 com.naturalprogrammer.spring.different.passwords: Passwords do not match
 com.naturalprogrammer.spring.blank.password: Password needed
 ```
-## Providing other I18n messages
+# Providing other I18n messages
 
 Apart from the validation messages, Spring Lemon also uses some other I18n messages. Provide those in `messages.properties` inside _src\main\resources_, as below:
 
@@ -264,13 +269,13 @@ com.naturalprogrammer.spring.expiredToken: Expired token
 
 com.naturalprogrammer.spring.notGoodAdminOrSameUser: Only a good Admin or same user is permitted for this operation
 ```
-## Extending Spring Lemon
+# Extending Spring Lemon
 
 Spring Lemon comes with a few base classes, which you need to extend and configure.
 
-### AbstractUser
+## AbstractUser
 Spring Lemon comes with an `AbstractUser` entity, which you need to extend as below:
-```
+``` java
 @Entity
 @Table(name="usr")
 public class User extends AbstractUser<User,Long> {
@@ -280,19 +285,21 @@ public class User extends AbstractUser<User,Long> {
 ```
 The `Long` generic parameter above is the type of the primary key.
 
-In the next section, we are going see how to add new a field to this class. For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
+> In the next section, we are going see how to add new a field to this class. For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 
-LemonController
-The handlers for Spring Lemon API are coded in the abstract LemonController class. Extend it as below:
-
+## LemonController
+Spring Lemon API endpoints are coded in the abstract `LemonController` class. Extend it as below:
+``` java
 @RestController
 @RequestMapping("/api/core")
 public class MyController extends LemonController<User, Long> {
 
 }
-LemonService
-Spring Lemon comes with an abstract LemonService class, which has the service methods used by LemonController. Extend it as below:
+```
+## LemonService
 
+Spring Lemon comes with an abstract `LemonService` class, which has the service methods used by `LemonController`. Extend it as below:
+``` java
 @Service
 public class MyService extends LemonService<User, Long> {
 
@@ -300,17 +307,14 @@ public class MyService extends LemonService<User, Long> {
     public User newUser() {
         return new User();
     }
-
-    @Override
-    public Long parseId(String id) {
-        return Long.valueOf(id);
-    }
 }
-LemonService has modular methods that you can override. At the least, you need to override the newUser and parseId methods, as above. We are going to see a couple of more examples in the next section. For more details, refer the documentation and resources.
+```
+`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section. For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 
-AbstractUserRepository
-Finally, you need to extend Spring Lemon's AbstractUserRepository, as below:
-
+## AbstractUserRepository
+Finally, you need to extend Spring Lemon's `AbstractUserRepository`, as below:
+``` java
 public interface UserRepository extends AbstractUserRepository<User, Long> {
 
 }
+```
