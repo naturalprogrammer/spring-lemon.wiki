@@ -347,6 +347,10 @@ Note the following:
 1. `@JsonView(SignupInput.class)` tells Spring Lemon to recognize this field when signing up.
 1.  `groups = {SignUpValidation.class, UpdateValidation.class}` tells Spring Lemon to apply the validation while signing up or updating profile.
 
+The `@NotBlank` annotation above expects a `blank.name` entry in _ValidationMessages.properties_. So, add the following line there:
+```
+blank.name: Name required
+```
 Spring Lemon stores loggedin-user data in a `UserDto` object. To add our `name` field to that, add some more lines in `User`:
 ``` java
 	public static class Tag implements Serializable {
