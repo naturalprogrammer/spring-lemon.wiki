@@ -39,7 +39,7 @@ Fill in the following data there:
 * _Artifact_: The artifact name, e.g. `lemon-demo`
 * _Description_: A one line description about your application
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
-* _Boot Version_: Choose a version later than or equal to 2.0.0.RELEASE. We have tested it with 2.0.0.RELEASE.
+* _Boot Version_: Choose a version later than or equal to 2.0.0. We have tested it with 2.0.0.
 * _Dependencies_:
     * _Database_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
     * _Core_: Optionally `DevTools`
