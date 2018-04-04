@@ -78,7 +78,9 @@ Rename `application.properties` inside your `src/main/resources` folder to `appl
 spring:
 
   # database settings
-  jpa.database: HSQL
+  jpa:
+    database: HSQL
+    hibernate.ddl-auto: update
 
   security:
     oauth2:
@@ -160,7 +162,7 @@ Notice above the following:
     ```
     jpa:
       hibernate:
-        ddl-auto: create-drop
+        ddl-auto: update
         use-new-id-generator-mappings: false
     datasource:
       url: jdbc:mysql://localhost:3306/lemon?useSSL=false
