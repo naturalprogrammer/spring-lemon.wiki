@@ -179,7 +179,7 @@ Notice above the following:
 
 More details are covered in our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 
-## Sending Emails
+## Optional - Sending Emails
 Spring Lemon comes with a `MailSender` service for sending emails. To configure that to use an SMTP mail sending platform like GMail, add the following to `application.yml`:
 ```
 spring:
@@ -204,7 +204,7 @@ If you skip the above configuration, Spring Lemon will just write the _email ver
 
 Spring Lemon also allows you to configure a MailSender based on non-SMTP services, e.g. AWS SES. Details are covered in our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 
-## Spring Lemon flags
+## Optional - Spring Lemon flags
 Spring Lemon provides some flags to enable/disable certain of its features. Defaults would be fine for most of the applications. But, just to give you an example, if you want to enable JSON vulnerablity protection, add the following property to `application.yml`:
 
 ```
