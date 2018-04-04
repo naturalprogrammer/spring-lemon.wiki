@@ -117,8 +117,6 @@ server.servlet.session.persistent: false
 logging:
   level:
     root: INFO
-    org.springframework: INFO
-    org.springframework.security.oauth2.client: DEBUG
     com.naturalprogrammer: DEBUG
   #file: D:\\tmp\\dev-log.txt
 
