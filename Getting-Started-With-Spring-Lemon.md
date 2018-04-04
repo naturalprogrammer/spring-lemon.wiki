@@ -41,7 +41,7 @@ Fill in the following data there:
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
 * _Boot Version_: Choose a version later than or equal to 2.0.0. We have tested it with 2.0.0.
 * _Dependencies_:
-    * _Database_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
+    * _SQL_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
     * _Core_: Optionally `DevTools`
     * No need to include other dependencies, e.g. `Security`, `JPA`, `Mail` or `Web`; those would be transitively included by Spring Lemon.
 
@@ -51,7 +51,6 @@ Leave other fields to defaults.
 Add to your pom.xml (or build.gradle) the following repository and dependency:
 ``` xml
 <repositories>
-  ...
   <repository>
       <id>jitpack.io</id>
       <url>https://jitpack.io</url>
