@@ -357,27 +357,28 @@ blank.name: Name required
 ```
 Spring Lemon stores loggedin-user data in a `UserDto` object. To add our `name` field to that, add some more lines in `User`:
 ``` java
+    
     public static class Tag implements Serializable {
 		
-	private static final long serialVersionUID = -2129078111926834670L;
-
-	private String name;
-
-	public String getName() {
-	    return name;
-	}
-
-	public void setName(String name) {
-            this.name = name;
-	}
+		private static final long serialVersionUID = -2129078111926834670L;
+	
+		private String name;
+	
+		public String getName() {
+		    return name;
+		}
+	
+		public void setName(String name) {
+	            this.name = name;
+		}
     }
 
     @Override
     public Tag toTag() {
 		
-	Tag tag = new Tag();
-	tag.setName(name);
-	return tag;
+		Tag tag = new Tag();
+		tag.setName(name);
+		return tag;
     }
 ```
 For more details, refer our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
