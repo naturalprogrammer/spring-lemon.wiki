@@ -94,6 +94,24 @@ spring:
             client-id: 1234020186718741
             client-secret: 0c0abaf685a83e879e8e48b1167c96ab
 
+  # JSON serialization settings
+  jackson:
+    default-property-inclusion: NON_NULL
+    
+    serialization:
+      write-null-map-values: false 
+      
+    deserialization:
+      accept-single-value-as-array: true
+  
+  devtools:
+    # Comment this if you want the app to restart
+    # when source code changes
+    restart.enabled: false
+    livereload.enabled: false
+
+server.servlet.session.persistent: false
+
 logging:
   level:
     root: INFO
@@ -134,24 +152,6 @@ lemon:
   # Properties to be passed to client
   shared:
     fooBar: 123...
-      
-  # JSON serialization settings
-  jackson:
-    default-property-inclusion: NON_NULL
-    
-    serialization:
-      write-null-map-values: false 
-      
-    deserialization:
-      accept-single-value-as-array: true
-  
-  devtools:
-    # Comment this if you want the app to restart
-    # when source code changes
-    restart.enabled: false
-    livereload.enabled: false
-
-server.servlet.session.persistent: false
 ```
 
 Notice above the following:
