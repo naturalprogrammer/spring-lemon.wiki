@@ -231,7 +231,7 @@ com.naturalprogrammer.spring.blank.password: Password needed
 ```
 ## Providing other I18n messages
 
-Apart from the validation messages, Spring Lemon also uses some other I18n messages. Provide those in `messages.properties` inside _src\main\resources_, as below:
+Apart from the validation messages, Spring Lemon also uses some other I18n messages. Provide those in a new `messages.properties` file inside _src\main\resources_, as below:
 
 ```
 com.naturalprogrammer.spring.validationError: Validation Error
