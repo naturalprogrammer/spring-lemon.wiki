@@ -275,6 +275,11 @@ Spring Lemon comes with a few base classes, which you need to extend and configu
 ## AbstractUser
 Spring Lemon comes with an `AbstractUser` entity, which you need to extend as below:
 ``` java
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+import com.naturalprogrammer.spring.lemon.domain.AbstractUser;
+
 @Entity
 @Table(name="usr")
 public class User extends AbstractUser<User,Long> {
