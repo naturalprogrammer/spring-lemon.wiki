@@ -62,7 +62,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer</groupId>
         <artifactId>spring-lemon</artifactId>
-        <version>1.0.0.M1</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.M2</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 <dependencies>
 ```
