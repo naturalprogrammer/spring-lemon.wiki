@@ -455,8 +455,7 @@ This completes your application! [Here](https://documenter.getpostman.com/view/3
 ) is the documentation of the API that you have just developed. This API can be used from single page JavaScript applications or any consumer. In fact, we have created a [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1), which you can use to test your API out.
 
 # Next Steps
-1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/lemondemo/RVnPL46k
-) or the [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1).
+1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/RVu2mqEH) or the [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1).
 1. Check our [Lemon Demo Application](https://github.com/naturalprogrammer/lemon-demo), which is quite similar to the one we just developed, but additionally has automated tests.
 1. Go through our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course.
 1. Ask questions at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon) (use `spring-lemon` tag), [submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement (please check first that the issue isn't already reported earlier), or [seek for professional help](http://www.naturalprogrammer.com/consulting/).
