@@ -21,7 +21,7 @@ Spring Lemon is a highly active project, and so is this guide. Do [subscribe](ht
 1. Community help is available at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon), under the `spring-lemon` tag. Do not forget to tag your questions with `spring-lemon`.
 1. [Submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement in Spring Lemon or in this guide. Please check first that the issue isn't already reported earlier.
 1. Training and professional help is provided by [naturalprogrammer.com](http://www.naturalprogrammer.com/consulting/).
-1. Before seeking help, you may like to go through our [Mastering Real-World RESTful Web Services Development With Spring](https://gum.co/NPFm/associate) course. That covers Spring Lemon in depth. Whether you use Spring Lemon or not, that course would make you a Real-World Spring expert - we'd highly recommend that to any Spring developer.
+1. Before seeking help, you may like to go through our **Mastering Real-World RESTful Web Services Development With Spring** [eBook](https://gum.co/rIwHJ/associate) or [Video tutorial](https://gum.co/NPFm/associate). That covers Spring Lemon in depth. Whether you use Spring Lemon or not, that course would make you a Real-World Spring expert - we'd highly recommend that to any Spring developer.
 
 # Creating A New Project
 Follow these steps to create a new project and add Spring Lemon to it.
