@@ -1,3 +1,5 @@
+> [Click here](https://gum.co/IKqz/associate) to get the video tutorial FREE for now.
+
 # Introduction
 
 This guide covers Spring Lemon `1.0.0.M2`. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
