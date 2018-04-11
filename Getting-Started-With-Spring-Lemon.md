@@ -12,6 +12,8 @@ You can know more about Spring Lemon [here](https://github.com/naturalprogrammer
 ## About this guide
 In this guide, we are going to walk through developing an example RESTful JSON Web Service using Spring Lemon. The finished application would be similar to the [Lemon Demo](https://github.com/naturalprogrammer/lemon-demo) application. For seeing it in action, you can use the [Demo Angular 1.x front-end](https://github.com/naturalprogrammer/lemon-demo-angular1) application.
 
+Watch [this video](https://youtu.be/6mNg-Feq8CY) to see how the finished application is going to look like.
+
 ## Prerequisites
 To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. If you want to learn these first, we'd highly recommend modules I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
 
