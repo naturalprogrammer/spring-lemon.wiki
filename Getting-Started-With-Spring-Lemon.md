@@ -2,7 +2,7 @@
 
 # Introduction
 
-This guide covers Spring Lemon `1.0.0.M2`. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
+This guide covers Spring Lemon `1.0.0.M2` onward. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
 
 ## What is Spring Lemon
 _Spring Lemon_ is a library containing the essential configurations and code needed for developing REST services using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
@@ -66,7 +66,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer</groupId>
         <artifactId>spring-lemon</artifactId>
-        <version>1.0.0.M2</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.M3</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 <dependencies>
 ```
