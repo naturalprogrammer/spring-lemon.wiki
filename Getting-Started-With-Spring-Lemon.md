@@ -267,13 +267,10 @@ com.naturalprogrammer.spring.blank.newEmail: No new email found. Looks like you 
 
 com.naturalprogrammer.spring.oauth2EmailNeeded: {0} didn't provide any email id. OAuth2 scopes configured properly?
 com.naturalprogrammer.spring.oauth2EmailNotVerified: Can't proceed because your email isn't yet verified at {0}
-
 com.naturalprogrammer.spring.wrong.audience: Wrong token audience
 com.naturalprogrammer.spring.obsoleteToken: Token has become obsolete
 com.naturalprogrammer.spring.expiredToken: Expired token
-
 com.naturalprogrammer.spring.notGoodAdminOrSameUser: Only a good Admin or same user is permitted for this operation
-
 com.naturalprogrammer.spring.blank: Please provide {0}
 ```
 # Extending Spring Lemon
