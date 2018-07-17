@@ -457,13 +457,12 @@ protected User createAdminUser() {
 
 # Your application is complete!
 
-This completes your application! [Here](https://documenter.getpostman.com/view/305915/RVu2mqEH) is the documentation of the API that you have just developed. This API can be used from single page JavaScript applications or any consumer. In fact, we have created a [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1), which you can use to test your API out.
+This completes your application! [Here](https://documenter.getpostman.com/view/305915/RVu2mqEH) is the documentation of the API that you have just developed. This API can be used from single page JavaScript applications or any consumer. In fact, we have created a [Demo AngularJS front-end application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs), which you can use to test your API out.
 
 # Next Steps
-1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/RVu2mqEH) or the [Demo Angular 1.x front-end application](https://github.com/naturalprogrammer/lemon-demo-angular1).
-1. Check our [Lemon Demo Application](https://github.com/naturalprogrammer/lemon-demo), which is quite similar to the one we just developed, but additionally has automated tests.
+1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/RVu2mqEH) or the [Demo AngularJS front-end application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs).
+1. Check our [Lemon Demo JPA Application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa), which is quite similar to the one we just developed, but additionally has automated tests.
 1. Go through our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
 1. Ask questions at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon) (use `spring-lemon` tag), [submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement (please check first that the issue isn't already reported earlier), or [seek for professional help](http://www.naturalprogrammer.com/consulting/).
 1. Be a committer! Mail to info at naturalprogrammer dot com.
-
 
