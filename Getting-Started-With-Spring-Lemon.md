@@ -249,6 +249,7 @@ com.naturalprogrammer.spring.wrong.verificationCode: Wrong verification code
 
 com.naturalprogrammer.spring.wrong.login: Wrong login
 com.naturalprogrammer.spring.notFound: Not found
+com.naturalprogrammer.spring.userNotFound: User {0} not found
 
 com.naturalprogrammer.spring.forgotPasswordSubject: Reset Password
 com.naturalprogrammer.spring.forgotPasswordEmail: Please click <a href="{0}">here</a> to reset your password.
@@ -272,6 +273,8 @@ com.naturalprogrammer.spring.obsoleteToken: Token has become obsolete
 com.naturalprogrammer.spring.expiredToken: Expired token
 
 com.naturalprogrammer.spring.notGoodAdminOrSameUser: Only a good Admin or same user is permitted for this operation
+
+com.naturalprogrammer.spring.blank: Please provide {0}
 ```
 # Extending Spring Lemon
 
