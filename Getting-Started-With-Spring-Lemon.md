@@ -2,7 +2,7 @@
 
 # Introduction
 
-This guide covers Spring Lemon `1.0.0.M2` onward. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
+This guide covers Spring Lemon `1.0.0.M4` onward. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
 
 ## What is Spring Lemon
 _Spring Lemon_ is a library containing the essential configurations and code needed for developing REST services using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
@@ -10,7 +10,7 @@ _Spring Lemon_ is a library containing the essential configurations and code nee
 You can know more about Spring Lemon [here](https://github.com/naturalprogrammer/spring-lemon).
 
 ## About this guide
-In this guide, we are going to walk through developing an example RESTful JSON Web Service using Spring Lemon. The finished application would be similar to the [Lemon Demo](https://github.com/naturalprogrammer/lemon-demo) application. For seeing it in action, you can use the [Demo Angular 1.x front-end](https://github.com/naturalprogrammer/lemon-demo-angular1) application.
+In this guide, we are going to walk through developing an example RESTful JSON Web Service using Spring Lemon. The finished application would be similar to the [Lemon Demo JPA](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa) application. For seeing it in action, you can use the [Demo AngularJS front-end](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs) application.
 
 Watch [this video](https://youtu.be/6mNg-Feq8CY) to see how the finished application is going to look like.
 
@@ -43,7 +43,7 @@ Fill in the following data there:
 * _Artifact_: The artifact name, e.g. `lemon-demo`
 * _Description_: A one line description about your application
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
-* _Boot Version_: Choose a version later than or equal to 2.0.0. We have tested it with 2.0.0.
+* _Boot Version_: Choose a version later than or equal to 2.0.0. We have tested it with 2.0.3.
 * _Dependencies_:
     * _SQL_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
     * _Core_: Optionally `DevTools`
@@ -55,19 +55,20 @@ Leave other fields to defaults.
 Add to your pom.xml (or build.gradle) the following repository and dependency:
 ``` xml
 <repositories>
-  <repository>
-      <id>jitpack.io</id>
-      <url>https://jitpack.io</url>
-  </repository>
+    <repository>
+        <id>naturalprogrammer</id>
+        <url>https://naturalprogrammer.github.io/mvn-repository</url>
+    </repository>
 </repositories>
 
 <dependencies>
     ...
     <dependency>
-        <groupId>com.naturalprogrammer</groupId>
-        <artifactId>spring-lemon</artifactId>
-        <version>1.0.0.M3</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
-    </dependency>
+        <groupId>com.naturalprogrammer.spring-lemon</groupId>
+        <artifactId>spring-lemon-jpa</artifactId>
+        <version>1.0.0.M4</version>
+    </dependency> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+
 <dependencies>
 ```
 # Configuring Spring Lemon
