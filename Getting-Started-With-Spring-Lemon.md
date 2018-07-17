@@ -456,6 +456,60 @@ protected User createAdminUser() {
 
 This completes your application! [Here](https://documenter.getpostman.com/view/305915/RVu2mqEH) is the documentation of the API that you have just developed. This API can be used from single page JavaScript applications or any consumer. In fact, we have created a [Demo AngularJS front-end application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs), which you can use to test your API out.
 
+## How to install and use the Demo AngularJS application
+
+### Installing the prerequisites
+
+This project is built using [yo angular generator](https://github.com/yeoman/generator-angular). Below are the steps to install the development environment.
+
+#### Installing Node.js
+
+Install or upgrade *Node.js* by following steps given at [https://nodejs.org](https://nodejs.org).
+
+#### Installing NPM, Yeoman, Bower and Grunt
+
+Type the commands below in an ADMIN shell:
+
+``` bash
+npm install --global npm
+npm install --global yo bower grunt-cli
+```
+
+Use the commands below to verify that the installation was successful:
+
+``` bash
+yo --version
+bower --version
+grunt --version
+```
+
+### Checking out spring-lemon repository
+
+Assuming git is installed on your machine, open a command prompt and `cd` to the folder under which you want to check out the spring-lemon repository. Then, run the following command:
+```
+git clone --depth 1 https://github.com/naturalprogrammer/spring-lemon.git
+```
+
+It will create a *spring-lemon* sub-directory and fetch the projects into it. `cd` to its lemon-demo-angularjs subdirectory:
+```
+cd spring-lemon\lemon-demo-angularjs
+```
+and then, give the following commands to fetch the *Node.js* and *Bower* dependencies:
+```
+npm install
+bower install
+```
+Assuming the Lemon demo application is runnintg at *http://localhost:8080*, now give the following command to start the front-end:
+```
+grunt serve
+```
+This should start the front-end in a browser. Hitting Ctrl-C on the command prompt will stop it.
+
+### Got any issue?
+
+1. If you face any installation related issues with Node.js, Grunt, Bower, Yemoan or any of the related technologies, refer to the documentation of the respective project.
+1. If you find any bug in the code, see if a [GitHub issue](https://github.com/naturalprogrammer/lemon-demo-angular1/issues) is already created, or else create one.
+
 # Next Steps
 1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/RVu2mqEH) or the [Demo AngularJS front-end application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs).
 1. Check our [Lemon Demo JPA Application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa), which is quite similar to the one we just developed, but additionally has automated tests.
