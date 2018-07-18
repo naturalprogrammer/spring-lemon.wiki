@@ -4,6 +4,8 @@
 
 This guide covers Spring Lemon `1.0.0.M4` onward. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
 
+> BREAKING CHANGES: Refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
+
 ## What is Spring Lemon
 _Spring Lemon_ is a library containing the essential configurations and code needed for developing REST services using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
 
