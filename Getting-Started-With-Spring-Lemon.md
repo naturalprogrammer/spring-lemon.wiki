@@ -2,7 +2,7 @@
 
 # Introduction
 
-> BREAKING CHANGES: Refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
+FOR BREAKING CHANGES, refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
 
 ## What is Spring Lemon
 _Spring Lemon_ is a library containing the essential configurations and code needed for developing REST services using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
@@ -14,11 +14,7 @@ In this guide, we are going to walk through developing an example RESTful JSON W
 
 Watch [this video](https://youtu.be/6mNg-Feq8CY) to see how the finished application is going to look like.
 
-## Getting started with Spring Lemon Reactive
-
-In this guide we'll focus on getting started with the non-reactive JPA module. But the reactive demo is quite similar. After going through this demo, just looking at the [Lemon Demo Reactive](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa) application woudl give a complete idea of getting started with the reactive module.
-
-However, **please note that** OAuth2 Login and filter level CORS current don't work in the reactive module; we are waiting for Spring Security 5.1 for these.
+> Getting started with Spring Lemon Reactive: In this guide we'll focus on getting started with the non-reactive JPA module. But the reactive demo is quite similar. After going through this demo, just looking at the [Lemon Demo Reactive](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa) application woudl give a complete idea of getting started with the reactive module. However, **please note that** OAuth2 Login and filter level CORS current don't work in the reactive module; we are waiting for Spring Security 5.1 for these.
 
 ## Prerequisites
 To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. If you want to learn these first, we'd highly recommend modules I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
