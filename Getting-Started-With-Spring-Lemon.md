@@ -2,8 +2,6 @@
 
 # Introduction
 
-This guide covers Spring Lemon `1.0.0.M4` onward. For earlier version, refer [this guide](https://www.gitbook.com/book/naturalprogrammer/spring-lemon-getting-started).
-
 > BREAKING CHANGES: Refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
 
 ## What is Spring Lemon
@@ -16,6 +14,12 @@ In this guide, we are going to walk through developing an example RESTful JSON W
 
 Watch [this video](https://youtu.be/6mNg-Feq8CY) to see how the finished application is going to look like.
 
+## Getting started with Spring Lemon Reactive
+
+In this guide we'll focus on getting started with the non-reactive JPA module. But the reactive demo is quite similar. After going through this demo, just looking at the [Lemon Demo Reactive](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa) application woudl give a complete idea of getting started with the reactive module.
+
+However, **please note that** OAuth2 Login and filter level CORS current don't work in the reactive module; we are waiting for Spring Security 5.1 for these.
+
 ## Prerequisites
 To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. If you want to learn these first, we'd highly recommend modules I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
 
@@ -27,7 +31,7 @@ Spring Lemon is a highly active project, and so is this guide. Do [Sign Up](http
 1. Community help is available at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon), under the `spring-lemon` tag. Do not forget to tag your questions with `spring-lemon`.
 1. [Submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement in Spring Lemon or in this guide. Please check first that the issue isn't already reported earlier.
 1. Training and professional help is provided by [naturalprogrammer.com](http://www.naturalprogrammer.com/consulting/).
-1. Before seeking help, you may like to go through our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial, part I of which is FREE now. That covers Spring Lemon in depth. Whether you use Spring Lemon or not, that course would make you a Real-World Spring expert - we'd highly recommend that to any Spring developer.
+1. Before seeking help, you may like to go through our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book, which is FREE now.
 
 # Creating A New Project
 Follow these steps to create a new project and add Spring Lemon to it.
@@ -68,7 +72,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-jpa</artifactId>
-        <version>1.0.0.M4</version>
+        <version>1.0.0.M5</version>
     </dependency> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
 
 <dependencies>
@@ -184,7 +188,7 @@ Notice above the following:
 1. `jwt.expiration-millis` tells how many milliseconds the JWT tokens would be valid. Default is `864000000` (10 days)
 1. `jwt.short-lived-millis` tells how many milliseconds shortlived tokens should be valid. Default is `120000` (2 minutes)
 
-More details are covered in our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
+More details are covered in our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ## Optional - Sending Emails
 Spring Lemon comes with a `MailSender` service for sending emails. To configure that to use an SMTP mail sending platform like GMail, add the following to `application.yml`:
@@ -209,7 +213,7 @@ The above configuration works with GMail, provided you have enabled [Google 2-st
 
 If you skip the above configuration, Spring Lemon will just write the _email verification_ and _forgot password_ mails onto the log, which may be fine for a demo.
 
-Spring Lemon also allows you to configure a MailSender based on non-SMTP services, e.g. AWS SES. Details are covered in our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
+Spring Lemon also allows you to configure a MailSender based on non-SMTP services, e.g. AWS SES. Details are covered in our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ## Optional - Spring Lemon flags
 Spring Lemon provides some flags to enable/disable certain of its features. Defaults would be fine for most of the applications. But, just to give you an example, if you want to enable JSON vulnerablity protection, add the following property to `application.yml`:
@@ -217,8 +221,6 @@ Spring Lemon provides some flags to enable/disable certain of its features. Defa
 ```
 lemon.enabled.json-prefix: true
 ```
-
-Refer our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial to know about all the Spring Lemon configuration options and flags.
 
 ## Providing validation messages
 
@@ -296,7 +298,7 @@ public class User extends AbstractUser<User,Long> {
 ```
 The `Long` generic parameter above is the type of the primary key.
 
-> In the next section, we are going see how to add new a field to this class. For more details, refer our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
+> In the next section, we are going see how to add new a field to this class. For more details, refer our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ## LemonController
 Spring Lemon API endpoints are coded in the abstract `LemonController` class. Extend it as below:
@@ -320,7 +322,7 @@ public class MyService extends LemonService<User, Long> {
     }
 }
 ```
-`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section, and more details are discussed in our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
+`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section, and more details are discussed in our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ## AbstractUserRepository
 Finally, you need to extend Spring Lemon's `AbstractUserRepository`, as below:
@@ -388,7 +390,7 @@ Spring Lemon stores loggedin-user data in a `UserDto` object. To add our `name` 
 		return tag;
     }
 ```
-For more details, refer our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
+For more details, refer our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ## Extracting name from Google, Facebook
 
@@ -438,7 +440,7 @@ For updating name when updating profile, add the following method to `MyService`
 
 As you see, the super method would be called first. Then, the name would be updated. Finally, if a user is updating his own profile, Spring Security's principal would also be updated.
 
-Our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial covers it in details. Also, a good way to get more familiar with Spring Lemon is to browse its source code. For example, if you are using STS, pressing F3 while your mouse is over super.`updateUserFields`(...) will show you its source code.
+Our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book covers it in details. Also, a good way to get more familiar with Spring Lemon is to browse its source code. For example, if you are using STS, pressing F3 while your mouse is over super.`updateUserFields`(...) will show you its source code.
 
 ## Adding `name` to the first admin user
 
@@ -515,7 +517,7 @@ This should start the front-end in a browser. Hitting Ctrl-C on the command prom
 # Next Steps
 1. Check the API that you have developed, using [Postman](https://documenter.getpostman.com/view/305915/RVu2mqEH) or the [Demo AngularJS front-end application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs).
 1. Check our [Lemon Demo JPA Application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa), which is quite similar to the one we just developed, but additionally has automated tests.
-1. Go through our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
+1. Go through our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 1. Ask questions at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon) (use `spring-lemon` tag), [submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement (please check first that the issue isn't already reported earlier), or [seek for professional help](http://www.naturalprogrammer.com/consulting/).
 1. Be a committer! Mail to info at naturalprogrammer dot com.
 
