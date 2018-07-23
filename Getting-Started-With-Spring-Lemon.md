@@ -338,31 +338,58 @@ public interface UserRepository extends AbstractUserRepository<User, Long> {
 ```
 ## For reactive demo
 ### AbstractUser
-Spring Lemon JPA comes with an `AbstractUser` entity, which you need to extend as below:
+Spring Lemon Reactive comes with an `AbstractMongoUser` document, which you need to extend as below:
 ``` java
-import javax.persistence.Entity;
-import javax.persistence.Table;
+@Getter @Setter
+@TypeAlias("User")
+@Document(collection = "usr")
+public class User extends AbstractMongoUser<ObjectId> {
 
-import com.naturalprogrammer.spring.lemon.domain.AbstractUser;
+    public static final int NAME_MIN = 1;
+    public static final int NAME_MAX = 50;
 
-@Entity
-@Table(name="usr")
-public class User extends AbstractUser<User,Long> {
+    @Getter @Setter
+	public static class Tag implements Serializable {
+		
+		private static final long serialVersionUID = -2129078111926834670L;
+		private String name;
+	}
 
-    private static final long serialVersionUID = 2716710947175132319L;   
+	@JsonView(UserUtils.SignupInput.class)
+	@NotBlank(message = "{blank.name}", groups = {UserUtils.SignUpValidation.class, UserUtils.UpdateValidation.class})
+    @Size(min=NAME_MIN, max=NAME_MAX, groups = {UserUtils.SignUpValidation.class, UserUtils.UpdateValidation.class})
+    private String name;
+	
+	@Override
+	public Tag toTag() {
+		
+		Tag tag = new Tag();
+		tag.setName(name);
+		return tag;
+	}
 }
 ```
-The `Long` generic parameter above is the type of the primary key.
+The `ObjectId` generic parameter above is the type of the unique ID field.
 
 > In the next section, we are going see how to add new a field to this class. For more details, refer our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ### LemonController
-Spring Lemon API endpoints are coded in the abstract `LemonController` class. Extend it as below:
+Spring Lemon API endpoints are coded in the abstract `LemonReactiveController` class. Extend it as below:
 ``` java
 @RestController
-@RequestMapping("/api/core")
-public class MyController extends LemonController<User, Long> {
+@RequestMapping(MyController.BASE_URI)
+public class MyController extends LemonReactiveController<User, ObjectId> {
 
+	public static final String BASE_URI = "/api/core";
+
+	@Override
+	public Mono<UserDto<ObjectId>> signup(
+			@RequestBody @JsonView(UserUtils.SignupInput.class)
+			@Validated(SignUpValidation.class) Mono<User> user,
+			ServerHttpResponse response) {
+		
+		return super.signup(user, response);
+	}
 }
 ```
 ### LemonService
@@ -370,12 +397,14 @@ public class MyController extends LemonController<User, Long> {
 Spring Lemon comes with an abstract `LemonService` class, which has the service methods used by `LemonController`. Extend it as below:
 ``` java
 @Service
-public class MyService extends LemonService<User, Long> {
+public class MyService extends LemonReactiveService<User, ObjectId> {
 
-    @Override
-    public User newUser() {
-        return new User();
-    }
+	public static final String ADMIN_NAME = "Administrator";
+
+	@Override
+	public User newUser() {
+		return new User();
+	}
 }
 ```
 `LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section, and more details are discussed in our [Mastering Spring RESTful Web Services Development](https://www.naturalprogrammer.com/p/spring-restful-web-services-tutorial-i) video tutorial.
