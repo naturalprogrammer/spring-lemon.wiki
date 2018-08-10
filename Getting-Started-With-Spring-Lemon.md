@@ -2,10 +2,12 @@
 
 # Introduction
 
-FOR BREAKING CHANGES, refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
+## BREAKING CHANGES
+
+Refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
 
 ## What is Spring Lemon
-_Spring Lemon_ is a library containing the essential configurations and code needed for developing REST services using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
+_Spring Lemon_ is a library containing the essential configurations and code needed for developing REST APIs and microservices (both reactive and non-reactive) using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
 
 You can know more about Spring Lemon [here](https://github.com/naturalprogrammer/spring-lemon).
 
@@ -14,7 +16,7 @@ In this guide, we are going to walk through developing an example RESTful JSON W
 
 Watch [this video](https://youtu.be/6mNg-Feq8CY) to see how the finished application is going to look like.
 
-> **Getting started with Spring Lemon Reactive**: In this guide we'll focus on getting started with the non-reactive JPA module. But the reactive demo is quite similar. After going through this demo, just looking at the [Lemon Demo Reactive](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa) application woudl give a complete idea of getting started with the reactive module. However, **please note that** OAuth2 Login and filter level CORS current don't work in the reactive module; we are waiting for Spring Security 5.1 for these.
+> **Getting started with Spring Lemon Reactive**: In this guide we'll focus on getting started with the non-reactive JPA module. But the reactive demo is quite similar. After going through this demo, just looking at the [Lemon Demo Reactive](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive) application would give a complete idea of getting started with the reactive module. However, **please note that** OAuth2 Login and filter level CORS current don't work in the reactive module; we are waiting for Spring Security 5.1 for these. Similarly, for getting started with **reactive microservices**, refer to [this project](https://github.com/naturalprogrammer/np-microservices-sample-02) and [this configuration repository](https://github.com/naturalprogrammer/np-microservices-sample-02-config).
 
 ## Prerequisites
 To follow this guide, you must have some prior knowledge of Spring Framework’s Dependency Injection, Java configuration, Boot, MVC, Security and Spring Data JPA. If you want to learn these first, we'd highly recommend modules I, II and III of our [Spring Framework Rapid Tutorial For Real World Development](http://www.naturalprogrammer.com/spring-tutorial/) course.
@@ -23,11 +25,8 @@ To follow this guide, you must have some prior knowledge of Spring Framework’s
 Spring Lemon is a highly active project, and so is this guide. Do [Sign Up](https://www.naturalprogrammer.com) to receive updates!
 
 ## Help and Support
-1. Links to documentation and resources are available [here](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources).
-1. Community help is available at [stackoverflow.com](http://stackoverflow.com/questions/tagged/spring-lemon), under the `spring-lemon` tag. Do not forget to tag your questions with `spring-lemon`.
-1. [Submit an issue](https://github.com/naturalprogrammer/spring-lemon/issues) for any bug or enhancement in Spring Lemon or in this guide. Please check first that the issue isn't already reported earlier.
-1. Training and professional help is provided by [naturalprogrammer.com](http://www.naturalprogrammer.com/consulting/).
-1. Before seeking help, you may like to go through our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book, which is FREE now.
+
+Refer [here](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources).
 
 # Creating A New Project
 Follow these steps to create a new project and add Spring Lemon to it.
@@ -68,7 +67,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-jpa</artifactId>
-        <version>1.0.0.M5</version>
+        <version>1.0.0.M6</version>
     </dependency> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
 
 <dependencies>
@@ -218,27 +217,15 @@ Spring Lemon provides some flags to enable/disable certain of its features. Defa
 lemon.enabled.json-prefix: true
 ```
 
-## Providing validation messages
+## Providing _I18n_ messages
 
-Spring Lemon uses _I18n_ error messages when validating the input parameters. Hence, create a file named `ValidationMessages.properties` inside `src\main\resources`, and paste the following into that:
-
-```
-com.naturalprogrammer.spring.blank.email: Email needed
-com.naturalprogrammer.spring.invalid.email: Not a well formed email address
-com.naturalprogrammer.spring.invalid.email.size: Email must be between {min} and {max} characters
-com.naturalprogrammer.spring.duplicate.email: Email Id already used
-com.naturalprogrammer.spring.wrong.captcha: Looks like you are a robot! Please try again.
-
-com.naturalprogrammer.spring.invalid.password.size: Password must be between {min} and {max} characters
-
-com.naturalprogrammer.spring.different.passwords: Passwords do not match
-com.naturalprogrammer.spring.blank.password: Password needed
-```
-## Providing other I18n messages
-
-Apart from the validation messages, Spring Lemon also uses some other I18n messages. Provide those in a new `messages.properties` file inside _src\main\resources_, as below:
+Spring Lemon uses _I18n_ error messages when validating the input parameters. Hence, create a file named `messages.properties` inside `src\main\resources`, and paste the following into that:
 
 ```
+#
+## Spring Lemon Normal Messages
+# 
+
 com.naturalprogrammer.spring.validationError: Validation Error
 
 com.naturalprogrammer.spring.verifySubject: Please verify your email id
@@ -267,11 +254,41 @@ com.naturalprogrammer.spring.blank.newEmail: No new email found. Looks like you 
 
 com.naturalprogrammer.spring.oauth2EmailNeeded: {0} didn't provide any email id. OAuth2 scopes configured properly?
 com.naturalprogrammer.spring.oauth2EmailNotVerified: Can't proceed because your email isn't yet verified at {0}
+
 com.naturalprogrammer.spring.wrong.audience: Wrong token audience
 com.naturalprogrammer.spring.obsoleteToken: Token has become obsolete
 com.naturalprogrammer.spring.expiredToken: Expired token
+
 com.naturalprogrammer.spring.notGoodAdminOrSameUser: Only a good Admin or same user is permitted for this operation
+
 com.naturalprogrammer.spring.blank: Please provide {0}
+
+com.naturalprogrammer.spring.userClaimAbsent: User claim absent in the authorization token
+com.naturalprogrammer.spring.fullTokenNotAllowed: Full authorization tokens aren't allowed here
+
+#
+## Spring Lemon Bean Validation messages
+# 
+
+com.naturalprogrammer.spring.blank.email: Email needed
+com.naturalprogrammer.spring.invalid.email: Not a well formed email address
+com.naturalprogrammer.spring.invalid.email.size: Email must be between {min} and {max} characters
+com.naturalprogrammer.spring.duplicate.email: Email Id already used
+com.naturalprogrammer.spring.wrong.captcha: Looks like you are a robot! Please try again.
+
+com.naturalprogrammer.spring.invalid.password.size: Password must be between {min} and {max} characters
+
+com.naturalprogrammer.spring.different.passwords: Passwords do not match
+com.naturalprogrammer.spring.blank.password: Password needed
+
+#
+## My Normal Messages
+# 
+
+
+#
+## My Bean Validation Messages
+# 
 ```
 # Extending Spring Lemon
 
@@ -316,9 +333,15 @@ public class MyService extends LemonService<User, Long> {
     public User newUser() {
         return new User();
     }
+
+    @Override
+    protected Long toId(String id) {
+        
+        return Long.valueOf(id);
+    }
 }
 ```
-`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` method, as above. We are going to do a couple of more overrides in the next section, and more details are discussed in our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
+`LemonService` has modular methods that you can override. At the least, you need to override the `newUser` and `toId` methods, as above. We are going to do a couple of more overrides in the next section, and more details are discussed in our [Spring Framework Recipes For Real World Application Development](https://www.naturalprogrammer.com/p/spring-framework-book-of-best-practices) book.
 
 ## AbstractUserRepository
 Finally, you need to extend Spring Lemon's `AbstractUserRepository`, as below:
