@@ -162,14 +162,26 @@ lemon:
 
 Notice above the following:
 
-1. You may like to use a persistent database instead of HSQL. In such case, you'll need to create a database and replace the datasource details with yours. The following is an example MySQL configuration:
+1. You may like to use a persistent database instead of HSQL. In such case, you'll need to create a database and replace the datasource details with yours. The following are examples for MySQL and Postgres configurations:
     ```
+    # MySQL
     jpa:
       hibernate:
         ddl-auto: update
         use-new-id-generator-mappings: false
     datasource:
       url: jdbc:mysql://localhost:3306/lemon?useSSL=false
+      username: lemon
+      password: lemon
+
+    # Postgres
+    jpa:
+      hibernate:
+        use-new-id-generator-mappings: false
+      properties:
+        hibernate.jdbc.lob.non_contextual_creation: true
+    datasource:
+      url: jdbc:postgresql://localhost:5432/lemondb
       username: lemon
       password: lemon
     ```
