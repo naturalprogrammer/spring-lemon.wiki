@@ -533,6 +533,7 @@ and then, give the following commands to fetch the *Node.js* and *Bower* depende
 ```
 npm install
 bower install
+npm install natives
 ```
 Assuming the Lemon demo application is runnintg at *http://localhost:8080*, now give the following command to start the front-end:
 ```
