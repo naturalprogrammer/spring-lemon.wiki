@@ -456,7 +456,7 @@ For updating name when updating profile, add the following method to `MyService`
 
 ``` java
     @Override
-    protected void updateUserFields(User user, User updatedUser, UserDto<Long> currentUser) {
+    protected void updateUserFields(User user, User updatedUser, UserDto currentUser) {
 
         super.updateUserFields(user, updatedUser, currentUser);
 
