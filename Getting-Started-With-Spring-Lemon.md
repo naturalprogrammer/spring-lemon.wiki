@@ -316,7 +316,7 @@ import com.naturalprogrammer.spring.lemon.domain.AbstractUser;
 
 @Entity
 @Table(name="usr")
-public class User extends AbstractUser<User,Long> {
+public class User extends AbstractUser<Long> {
 
     private static final long serialVersionUID = 2716710947175132319L;   
 }
@@ -347,7 +347,7 @@ public class MyService extends LemonService<User, Long> {
     }
 
     @Override
-    protected Long toId(String id) {
+    public Long toId(String id) {
         
         return Long.valueOf(id);
     }
@@ -462,7 +462,7 @@ For updating name when updating profile, add the following method to `MyService`
 
         user.setName(updatedUser.getName());
 
-        LemonUtils.afterCommit(() -> {
+        LecjUtils.afterCommit(() -> {
             if (currentUser.getId().equals(user.getId()))
                 currentUser.setTag(user.toTag());
         });
