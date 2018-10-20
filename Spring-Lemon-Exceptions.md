@@ -49,4 +49,7 @@ Add the following to your *pom.xml* (or the equivalent to *build.gradle*):
 </repositories>
 
 ```
+## Building Blocks
+You don't need to learn spring-lemon-exceptions internals to be able to use it, but knowing a few details will make you feel home when extending or customizing it. So, let's discuss those.
 
+### ErrorResponse
