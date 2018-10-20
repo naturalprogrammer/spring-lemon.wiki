@@ -50,6 +50,40 @@ Add the following to your *pom.xml* (or the equivalent to *build.gradle*):
 
 ```
 ## Building Blocks
+
 You don't need to learn its internals to be able to use spring-lemon-exceptions, but knowing a few details will make you feel home when extending or customizing it. So, let's discuss those.
 
 ### ErrorResponse
+
+`ErrorResponse` is the DTO that represents the error response that you see at the top of this page. It looks as below:
+```java
+public class ErrorResponse {
+	
+	private String exceptionId;
+	private String error;
+	private String message;
+	private Integer status;
+	private Collection<LemonFieldError> errors;
+
+        ...
+}
+```
+### LemonFieldError
+
+Noticed `Collection<LemonFieldError>` in the ErrorResponse above?  It contains a collection of all the individual errors. It looks as below:
+
+```java
+public class LemonFieldError {
+	
+	// Name of the field having error. Null in case of a global form level error. 
+	private String field;
+	
+	// Error code. Typically the I18n message-code.
+	private String code;
+	
+	// Error message
+	private String message;
+
+        ...
+}
+```
