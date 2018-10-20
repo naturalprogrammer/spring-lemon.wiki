@@ -1,6 +1,6 @@
 # Spring Lemon Official Documentation
 
-This is the official documentation of Spring Lemon. For an introduction, first have a look at the [home page](https://github.com/naturalprogrammer/spring-lemon) of the project.
+For an introduction, first have a look at the [home page](https://github.com/naturalprogrammer/spring-lemon) of the project.
 
 ## Libraries
 
