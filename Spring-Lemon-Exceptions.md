@@ -35,10 +35,8 @@ Add the following to your *pom.xml* (or the equivalent to *build.gradle*):
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-exceptions</artifactId>
         <version>${spring-lemon.version}</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for the latest release -->
-    </dependency>
-    
+    </dependency>   
     ...
-
 </dependencies>
 
 <repositories>
