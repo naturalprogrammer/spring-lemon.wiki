@@ -4,6 +4,8 @@ For an introduction, first have a look at the [home page](https://github.com/nat
 
 ## Libraries
 
+Spring Lemon consists of the following libraries:
+
 * **spring-lemon-exceptions**: Useful for elegant exception handling and validation in any Spring project
     * **spring-lemon-commons**: Common for all things below
         * **spring-lemon-commons-web**: For developing Spring Web (non-reactive) microservices
