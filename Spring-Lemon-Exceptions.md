@@ -1,4 +1,4 @@
-The `spring-lemon-exceptions` library translates exceptions thrown when processing requests into standard error responses.
+The `spring-lemon-exceptions` library translates exceptions that occur when processing requests into standard error responses.
 
 For example, when a `ConstraintViolationException` is thrown in your application due to a user inputting some invalid data, it'd respond with the following `422` response:
 
