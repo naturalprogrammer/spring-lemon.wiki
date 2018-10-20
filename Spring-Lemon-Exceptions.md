@@ -87,6 +87,79 @@ public class LemonFieldError {
         ...
 }
 ```
-## Exception handlers
+### Exception handlers
 
-To translate an exception to an ErrorResponse, spring-lemon-exceptions would use an _exception handler_. Exception handlers are classes inheriting `AbstractExceptionHandler`. One exception handler translates one particular exception type. So, you will one exception handler per exception type your application would throw. Spring Lemon already comes with a collection of built-in exception handlers, and you can easily add your own handlers by extending AbstractExceptionHandler or one of its subclasses.
+To translate exceptions to ErrorResponses, spring-lemon-exceptions would use _exception handlers_. Exception handlers are classes inheriting `AbstractExceptionHandler`. One exception handler translates one particular exception type. So, you will need one exception handler per exception type that your application throws. Spring Lemon already comes with a collection of built-in exception handlers, and you can easily add your own handlers by extending AbstractExceptionHandler or one of its subclasses.
+
+#### AbstractExceptionHandler
+
+`AbstractExceptionHandler` looks as below:
+
+```java
+public abstract class AbstractExceptionHandler<T extends Throwable> {
+    
+    private Class<?> exceptionClass;
+    
+    public AbstractExceptionHandler(Class<?> exceptionClass) {
+        this.exceptionClass = exceptionClass;
+    }
+
+    public Class<?> getExceptionClass() {
+        return exceptionClass;
+    }
+    
+    protected String getMessage(T ex) {
+        return ex.getMessage();
+    }
+    
+    protected HttpStatus getStatus(T ex) {
+        return null;
+    }
+    
+    protected Collection<LemonFieldError> getErrors(T ex) {
+        return null;
+    }
+
+    public ErrorResponse getErrorResponse(T ex) {
+        
+        ErrorResponse errorResponse = new ErrorResponse();
+        
+        errorResponse.setMessage(getMessage(ex));
+        
+        HttpStatus status = getStatus(ex);
+        if (status != null) {
+            errorResponse.setStatus(status.value());
+            errorResponse.setError(status.getReasonPhrase());
+        }
+        
+        errorResponse.setErrors(getErrors(ex));
+        return errorResponse;
+    }
+}
+```
+The `getErrorResponse` method above is called for translating an exception to an ErrorRespone. As you see above, it in turn calls the `getMessage`, `getStatus` and `getErrors` methods. So, when coding a handler, you can override one of these methods. 
+
+Exception handlers are configured as Spring beans so that Spring Lemon finds them. So, don't forget to annotate your custom handlers with `@Component`.
+
+### Mapping exception types to handlers
+
+How does Spring Lemon know which handler to use for which exception type?
+
+Did you notice the `getExceptionClass` method above? That tells Spring Lemon the exception type a particular handler would handle.
+
+When the application starts, Spring Lemon builds a map of all the exception handler beans, with key as the exception types they handle. Technically it's be a `Map<Class, AbstractExceptionHandler>`.
+
+Then, when an exception is caught, its type is searched in that map. That's how an exception handler is arrived at.
+
+When Spring Lemon finds multiple handlers for the same exception type, it picks the one with highest precedence. So, if you want to override a built-in handler, define yours with a higher precedence, as below:
+
+```java
+@Component
+@Order(Ordered.HIGHEST_PRECEDENCE)
+public class MyMultiErrorExceptionHandler extends AbstractExceptionHandler<MultiErrorException> {
+
+   ...
+
+}
+```
+All built-in handlers are defined as `LOWEST_PRECEDENCE`, and so the above will get priority.
