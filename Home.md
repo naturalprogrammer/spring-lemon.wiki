@@ -1,1 +1,0 @@
-See README for the intro, and the sidebar for wiki pages.
