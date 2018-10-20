@@ -87,3 +87,6 @@ public class LemonFieldError {
         ...
 }
 ```
+## Exception handlers
+
+To translate an exception to an ErrorResponse, spring-lemon-exceptions would use an _exception handler_. Exception handlers are classes inheriting `AbstractExceptionHandler`. One exception handler translates one particular exception type. So, you will one exception handler per exception type your application would throw. Spring Lemon already comes with a collection of built-in exception handlers, and you can easily add your own handlers by extending AbstractExceptionHandler or one of its subclasses.
