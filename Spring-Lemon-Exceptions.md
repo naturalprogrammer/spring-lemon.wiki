@@ -24,5 +24,31 @@ For example, when a `ConstraintViolationException` is thrown in your application
 ```
 As we'll see in this guide, spring-lemon-exceptions is quite extensible and customizable to easily take care of sophisticated exception handling and validation needs.
 
+## Adding to your Spring Boot project
 
+Add the following to your *pom.xml* (or the equivalent to *build.gradle*):
+
+```xml
+<dependencies>
+
+    <dependency>
+        <groupId>com.naturalprogrammer.spring-lemon</groupId>
+        <artifactId>spring-lemon-exceptions</artifactId>
+        <version>${spring-lemon.version}</version><!-- See https://github.com/naturalprogrammer/spring-lemon/releases for the latest release -->
+    </dependency>
+    
+    ...
+
+</dependencies>
+
+<repositories>
+
+    <repository>
+        <id>naturalprogrammer</id>
+        <url>https://naturalprogrammer.github.io/mvn-repository</url>
+    </repository>
+    ...
+</repositories>
+
+```
 
