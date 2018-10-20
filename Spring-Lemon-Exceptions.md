@@ -143,13 +143,15 @@ Exception handlers are configured as Spring beans so that Spring Lemon finds the
 
 ### Mapping exception types to handlers
 
-How does Spring Lemon know which handler to use for which exception type?
+How does Spring Lemon know which handler to use for an exception?
 
 Did you notice the `getExceptionClass` method above? That tells Spring Lemon the exception type a particular handler would handle.
 
-When the application starts, Spring Lemon builds a map of all the exception handler beans, with key as the exception types they handle. Technically it's be a `Map<Class, AbstractExceptionHandler>`.
+When the application starts, Spring Lemon builds a map of all the exception handler beans, with key as the exception types. Technically it's a `Map<Class, AbstractExceptionHandler>`.
 
-Then, when an exception is caught, its type is searched in that map. That's how an exception handler is arrived at.
+Then, when an exception is caught, its type is searched in that map. That's how a handler is chosen.
+
+### Overriding built-in handlers
 
 When Spring Lemon finds multiple handlers for the same exception type, it picks the one with highest precedence. So, if you want to override a built-in handler, define yours with a higher precedence, as below:
 
@@ -162,4 +164,8 @@ public class MyMultiErrorExceptionHandler extends AbstractExceptionHandler<Multi
 
 }
 ```
-All built-in handlers are defined as `LOWEST_PRECEDENCE`, and so the above will get priority.
+All built-in handlers are defined as `LOWEST_PRECEDENCE`, and so yours will get priority.
+
+### ErrorResponseComposer
+
+All the things that we just discussed is coded in the `ErrorResponseComposer` class. Give that a look.
