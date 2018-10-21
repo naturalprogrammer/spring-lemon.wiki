@@ -248,7 +248,7 @@ LexUtils
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
 
-### Mixing ConstraintViolationException and MultiErrorException
+### Mixing Bean validation and manual validation
 
 Sometimes you may need to do some manual validation in addition to bean validation. For such cases, or for cases when you aren't able to do Spring's method validation (it's not supported in WebFlux as of this writing), you can use the `addErrors` method of MultiErrorException. Here is an example:
 
@@ -269,7 +269,7 @@ new MultiErrorException()
     .go();
 ```
 
-In cases when you don't want to mix manual and bean validations, but just want to do bean validation manually, LExUtils has a `validate` facade for it:
+In cases when you don't want to mix manual and bean validations, but just want to do bean validation manually, LexUtils has a `validate` facade for it:
 
 ```
 LexUtils.validate("user", user); // Without validation groups
