@@ -49,9 +49,7 @@ Add the following to your *pom.xml* (or the equivalent to *build.gradle*):
 </repositories>
 
 ```
-## Building Blocks
-
-You don't need to learn its internals to be able to use spring-lemon-exceptions, but knowing a few details will make you feel home when extending or customizing it. So, let's discuss those.
+## Basic Building Blocks
 
 ### ErrorResponse
 
@@ -147,7 +145,7 @@ How does Spring Lemon know which handler to use for an exception?
 
 Did you notice the `getExceptionClass` method above? That tells Spring Lemon the exception type a particular handler would handle.
 
-When the application starts, Spring Lemon builds a map of all the exception handler beans, with key as the exception types. Technically it's a `Map<Class, AbstractExceptionHandler>`.
+When the application starts, Spring Lemon injects all the exception handler beans into a map, with the key as the exception types. Technically it's a `Map<Class, AbstractExceptionHandler>`.
 
 Then, when an exception is caught, its type is searched in that map. That's how a handler is chosen.
 
@@ -178,5 +176,5 @@ So, when an exception occurs in our application, we should
 1. Translate it to an ErrorResponse by calling the `compose` method of the above ErrorResponseComposer
 1. Send the response to the client
 
-This job is not a part of `spring-lemon-exceptions` library, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in other specific modules, which we'll dicsuss later.
+This job is not a part of `spring-lemon-exceptions` library, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in more specific modules that we'll discuss separately.
 
