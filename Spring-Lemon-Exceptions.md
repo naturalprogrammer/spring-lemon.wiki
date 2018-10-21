@@ -298,9 +298,9 @@ public class UsernameNotFoundExceptionHandler
 }
 ```
 Points to note:
-1. We have this annotated with `@Order(Ordered.LOWEST_PRECEDENCE)`, so that you can override it with your implementation, if needed. When coding your handler, use `@Order(Ordered.HIGHEST_PRECEDENCE)`.
+1. We have annotated it with `@Order(Ordered.LOWEST_PRECEDENCE)`, so that you can override it with your implementation, if needed. When coding your handler, use `@Order(Ordered.HIGHEST_PRECEDENCE)` instead.
 1. The handler inherits `AbstractExceptionHandler`. You can as well inherit one of its subclass. For examples, see  `JsonParseExceptionHandler` and `ConstraintViolationExceptionHandler`. 
-1. The constructor should call `super`, passing the exception class the handler is supposed to handle.
-1. Override zero or more base methods, as desired. In the case above, only the `getStatus` method is overridden, leaving others to default.
+1. Call `super` in the constructor, passing the exception class to be handled.
+1. Override zero or more base methods, as desired. In the above case, only the `getStatus` method is overridden, leaving others to default.
 
 For more examples, have a look at the other handlers in Spring Lemon.
