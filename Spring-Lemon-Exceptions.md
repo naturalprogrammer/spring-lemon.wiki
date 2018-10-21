@@ -211,11 +211,10 @@ As you see, it'd return the name of the class. To override it, just provide your
 
 ## Exception classes
 
-spring-lemon-exception comes with a few handy exception classes that you can use in your code:
+spring-lemon-exception comes with a couple of exception classes that you can use in your code:
 
 1. MultiErrorException
 1. VersionException
-1. ExplicitConstraintViolationException
 
 In fact, these are well used in other modules of Spring Lemon.
 
@@ -225,6 +224,7 @@ In fact, these are well used in other modules of Spring Lemon.
 
 ```java
 new MultiErrorException()
+   .exceptionId("MultiErrorException")
    .httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)
    .validate("fieldA", fieldA != 0, "msg1")
    .validate("fieldA", fieldA < 10000, "msg2", 10000)
@@ -233,7 +233,7 @@ new MultiErrorException()
    .go()
 ```
 
-For this particular example, we could have omitted `.httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)`, because that's the default. That would also have allowed us to use the `LexUtils.validate` facade, resulting in:
+For this particular example, we could have omitted `.exceptionId("MultiErrorException")` and `.httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)`, because those are the defaults. That would also have allowed us to use the `LexUtils.validate` facade, resulting in:
 
 ```java
 LexUtils
@@ -248,13 +248,9 @@ LexUtils
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
 
-### ExplicitConstraintViolationException
+### Mixing ConstraintViolationException and MultiErrorException
 
-Using method validation would be a good way to handle validations in your application. Read [this](https://dzone.com/articles/spring-restful-web-services-validation-a-complete) to know more about the validation patterns we recommend.
-
-Method validations automatically throw the standard JSR-303 `ConstraintViolationException` in case of validation errors. But in some cases – e.g. in WebFlux applications as of now – you may not be able to use method validation. You may like to handle validation manually and throw an explicit `ConstraintViolationException` in such a case. But in doing so, the error field names wouldn't be prefixed with the object name. (Notice how the object name is prefixed in _"field": "user.password"_ in the error response at the top of this page.)
-
-This is where Spring Lemon's `ExplicitConstraintViolationException` would be useful. Here is an example how it could be used:
+Sometimes you may need to do some manual validation in addition to bean validation. For such cases, or for cases when you aren't able to do Spring's method validation (it's not supported in WebFlux as of this writing), you can use the `addErrors` method of MultiErrorException. Here is an example:
 
 ```java
 @Autowired
@@ -262,13 +258,18 @@ private LocalValidatorFactoryBean validator;
 
 ...
 
-new ExplicitConstraintViolationException()
-    .addErrors(validator.validate(object1), "object1")
-    .addErrors(validator.validate(object2, validationGroupA, validationGroupB, ...), "object2")
+new MultiErrorException()
+    .exceptionId("ConstraintViolationException")
+    .addErrors(validator.validate(object1), "object1") // Bean validation
+    .addErrors(validator.validate(object2, validationGroupA, validationGroupB, ...), "object2") // Bean validation with validation groups
+    .validate("fieldA", fieldA != 0, "msg1")
+    .validate("fieldA", fieldA < 10000, "msg2", 10000)
+    .validate("fieldB", fieldB.indexOf("foo") != -1, "msg3")
+    .validate(form.isOk(), "msg4")
     .go();
 ```
 
-When you have to validate just a single object, LexUtils has a `validate` utility to simplify things. You can use it as below:
+In cases when you don't want to mix manual and bean validations, but just want to do bean validation manually, LExUtils has a `validate` facade for it:
 
 ```
 LexUtils.validate("user", user); // Without validation groups
@@ -278,7 +279,7 @@ LexUtils.validate("user", user, UpdateValidation.class, ...); // With validation
 
 Spring Lemon already comes with a rich set of exception handlers:
 
-![Spring Lemon exception handler hierarchy](https://cdn.pbrd.co/images/HJt8QhN.png)
+![Spring Lemon exception handler hierarchy](https://cdn.pbrd.co/images/HJu2eD6.png)
 
 Depending on the modules you are using, some or all of these would already be available to you. However, for the exception types not covered above, or for overriding any of the above handlers, you may need to code your own handlers.
 
