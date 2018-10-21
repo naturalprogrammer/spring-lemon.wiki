@@ -106,6 +106,10 @@ public abstract class AbstractExceptionHandler<T extends Throwable> {
         return exceptionClass;
     }
     
+    protected String getExceptionId(T ex) {
+        return LexUtils.getExceptionId(ex);
+    }
+
     protected String getMessage(T ex) {
         return ex.getMessage();
     }
@@ -122,6 +126,7 @@ public abstract class AbstractExceptionHandler<T extends Throwable> {
         
         ErrorResponse errorResponse = new ErrorResponse();
         
+        errorResponse.setExceptionId(getExceptionId(ex));
         errorResponse.setMessage(getMessage(ex));
         
         HttpStatus status = getStatus(ex);
@@ -135,7 +140,7 @@ public abstract class AbstractExceptionHandler<T extends Throwable> {
     }
 }
 ```
-The `getErrorResponse` method above is called for translating an exception to an ErrorRespone. As you see above, it in turn calls the `getMessage`, `getStatus` and `getErrors` methods. So, when coding a handler, you can override one of these methods. 
+The `getErrorResponse` method above is called for translating an exception to an ErrorRespone. As you see above, it in turn calls the `getExceptionId`, `getMessage`, `getStatus` and `getErrors` methods. So, when coding a handler, you can override any of these methods. 
 
 Exception handlers are configured as Spring beans so that Spring Lemon finds them. So, don't forget to annotate your custom handlers with `@Component`.
 
