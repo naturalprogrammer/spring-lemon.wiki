@@ -247,7 +247,7 @@ Throw the `VersionException` in cases like optimistic locking failure. Find its 
 
 Using method validation would be a good way to handle validations in your application. Read [this](https://dzone.com/articles/spring-restful-web-services-validation-a-complete) to know more about the validation patterns we recommend.
 
-Method validations automatically throw the standard JSR-303 `ConstraintViolationException` in case of validation errors. But in some cases – e.g. in WebFlux applications as of now – you may not be able to use method validation. You may like to handle validation manually and throw an explicit `ConstraintViolationException` in such a case. But in doing so, the error field names wouldn't be prefixed with the object name. (Notice how the object name is prefixed in _"field": "**user.**password"_ in the error response at the top of this page.)
+Method validations automatically throw the standard JSR-303 `ConstraintViolationException` in case of validation errors. But in some cases – e.g. in WebFlux applications as of now – you may not be able to use method validation. You may like to handle validation manually and throw an explicit `ConstraintViolationException` in such a case. But in doing so, the error field names wouldn't be prefixed with the object name. (Notice how the object name is prefixed in _"field": "user.password"_ in the error response at the top of this page.)
 
 This is where Spring Lemon's `ExplicitConstraintViolationException` would be useful. It extends the standard JSR-303 ConstraintViolationException. Here is an example how it could be used:
 
@@ -265,6 +265,13 @@ In fact, LexUtils has a `validate` utility to simplify things. You can use it as
 LexUtils.validate("user", user); // Without validation groups
 LexUtils.validate("user", user, UpdateValidation.class, ...); // With validation groups
 ```
+## Coding Exception Handlers
 
+Spring Lemon already comes with a rich set of exception handlers:
 
+![Spring Lemon exception handler hierarchy](https://pasteboard.co/HJqp8uJ.png)
+
+Depending on the modules you are using, some or all of these would already be available to you. However, you may need to code your own handlers for new exceptions types, or for overriding the existing handlers.
+
+So, let's see a few examples how these are actually coded in Spring Lemon, so that you'll feel home when coding yours.
 
