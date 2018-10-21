@@ -252,12 +252,12 @@ Method validations automatically throw the standard JSR-303 `ConstraintViolation
 This is where Spring Lemon's `ExplicitConstraintViolationException` would be useful. It extends the standard JSR-303 ConstraintViolationException. Here is an example how it could be used:
 
 ```java
-Set<ConstraintViolation<T>> violations = validator.validate(user);
+Set<ConstraintViolation<User>> violations = validator.validate(user);
 
 if (!violations.isEmpty())          
     throw new ExplicitConstraintViolationException(violations, "user");
 ```
-Spring Lemon has a handler for it, which would then prepend "user" before the field names.
+Spring Lemon has a handler for it, which would then prefix "user" before the field names.
 
 In fact, LexUtils has a `validate` utility to simplify things. Use it in your code just as below:
 
