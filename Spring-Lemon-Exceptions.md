@@ -259,10 +259,11 @@ if (!violations.isEmpty())
 ```
 Spring Lemon has a handler for it, which would then prefix "user" before the field names.
 
-In fact, LexUtils has a `validate` utility to simplify things. Use it in your code just as below:
+In fact, LexUtils has a `validate` utility to simplify things. You can use it as below:
 
 ```
-LexUtils.validate("user", user, UserUtils.UpdateValidation.class);
+LexUtils.validate("user", user); // Without validation groups
+LexUtils.validate("user", user, UserUtils.UpdateValidation.class, ...); // With validation groups
 ```
 
 
