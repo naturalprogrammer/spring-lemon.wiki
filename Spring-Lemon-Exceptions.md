@@ -304,3 +304,7 @@ Points to note:
 1. Override zero or more base methods, as desired. In the above case, only the `getStatus` method is overridden, leaving others to default.
 
 For more examples, have a look at the other handlers in Spring Lemon.
+
+## LexUtils
+
+`LexUtils` class provides you some vital static methods. Do have a look at its methods and how they are used in Spring Lemon code, and then use those in your code!
