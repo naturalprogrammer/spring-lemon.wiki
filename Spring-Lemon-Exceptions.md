@@ -249,17 +249,21 @@ Using method validation would be a good way to handle validations in your applic
 
 Method validations automatically throw the standard JSR-303 `ConstraintViolationException` in case of validation errors. But in some cases – e.g. in WebFlux applications as of now – you may not be able to use method validation. You may like to handle validation manually and throw an explicit `ConstraintViolationException` in such a case. But in doing so, the error field names wouldn't be prefixed with the object name. (Notice how the object name is prefixed in _"field": "user.password"_ in the error response at the top of this page.)
 
-This is where Spring Lemon's `ExplicitConstraintViolationException` would be useful. It extends the standard JSR-303 ConstraintViolationException. Here is an example how it could be used:
+This is where Spring Lemon's `ExplicitConstraintViolationException` would be useful. Here is an example how it could be used:
 
 ```java
-Set<ConstraintViolation<User>> violations = validator.validate(user);
+@Autowired
+private LocalValidatorFactoryBean validator;
 
-if (!violations.isEmpty())          
-    throw new ExplicitConstraintViolationException(violations, "user");
+...
+
+new ExplicitConstraintViolationException()
+    .addErrors(validator.validate(object1), "object1")
+    .addErrors(validator.validate(object2, validationGroupA, validationGroupB, ...), "object2")
+    .go();
 ```
-Spring Lemon has a handler for it, which would then prefix "user" before the field names.
 
-In fact, LexUtils has a `validate` utility to simplify things. You can use it as below:
+When you have to validate just a single object, LexUtils has a `validate` utility to simplify things. You can use it as below:
 
 ```
 LexUtils.validate("user", user); // Without validation groups
@@ -269,9 +273,34 @@ LexUtils.validate("user", user, UpdateValidation.class, ...); // With validation
 
 Spring Lemon already comes with a rich set of exception handlers:
 
-![Spring Lemon exception handler hierarchy](https://cdn.pbrd.co/images/HJqp8uJ.png)
+![Spring Lemon exception handler hierarchy](https://cdn.pbrd.co/images/HJt8QhN.png)
 
-Depending on the modules you are using, some or all of these would already be available to you. However, you may need to code your own handlers for new exceptions types, or for overriding the existing handlers.
+Depending on the modules you are using, some or all of these would already be available to you. However, for the exception types not covered above, or for overriding any of the above handlers, you may need to code your own handlers.
 
-So, let's see a few examples how these are actually coded in Spring Lemon, so that you'll feel home when coding yours.
+To know how exactly to code your own handlers, let's take an example handler from Spring Lemon itself:
 
+```java
+@Component
+@Order(Ordered.LOWEST_PRECEDENCE)
+public class UsernameNotFoundExceptionHandler
+    extends AbstractExceptionHandler<UsernameNotFoundException> {
+    
+    public UsernameNotFoundExceptionHandler() {
+        
+        super(UsernameNotFoundException.class);
+        log.info("Created");
+    }
+    
+    @Override
+    public HttpStatus getStatus(UsernameNotFoundException ex) {
+        return HttpStatus.UNAUTHORIZED;
+    }
+}
+```
+Points to note:
+1. We have this annotated with `@Order(Ordered.LOWEST_PRECEDENCE)`, so that you can override it with your implementation, if needed. When coding your handler, use `@Order(Ordered.HIGHEST_PRECEDENCE)`.
+1. The handler inherits `AbstractExceptionHandler`. You can as well inherit one of its subclass. For examples, see  `JsonParseExceptionHandler` and `ConstraintViolationExceptionHandler`. 
+1. The constructor should call `super`, passing the exception class the handler is supposed to handle.
+1. Override zero or more base methods, as desired. In the case above, only the `getStatus` method is overridden, leaving others to default.
+
+For more examples, have a look at the other handlers in Spring Lemon.
