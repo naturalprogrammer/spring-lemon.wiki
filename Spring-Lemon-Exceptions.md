@@ -263,7 +263,7 @@ In fact, LexUtils has a `validate` utility to simplify things. You can use it as
 
 ```
 LexUtils.validate("user", user); // Without validation groups
-LexUtils.validate("user", user, UserUtils.UpdateValidation.class, ...); // With validation groups
+LexUtils.validate("user", user, UpdateValidation.class, ...); // With validation groups
 ```
 
 
