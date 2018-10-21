@@ -307,4 +307,4 @@ For more examples, have a look at the other handlers in Spring Lemon.
 
 ## LexUtils
 
-`LexUtils` class provides you some vital static methods. Do have a look at its methods and how they are used in Spring Lemon code, and then use those in your code!
+`LexUtils` class provides you some vital static methods. Do have a look at its methods, how they are used in Spring Lemon code, and then use those in your code!
