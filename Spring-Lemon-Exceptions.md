@@ -242,4 +242,30 @@ LexUtils
 
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
- 
+
+### ExplicitConstraintViolationException
+
+A good way to handle validations in your application would be to use service layer method validation.
+
+> Read [this](https://dzone.com/articles/spring-restful-web-services-validation-a-complete) to know more about the validation patterns that we recommend.
+
+Method validation automatically throws the standard JSR-303 `ConstraintViolationException` exception in case of validation errors. But in some cases – e.g. in WebFlux applications as of now – you may not be able to use method validation. You may like to handle validation manually and throw an explicit `ConstraintViolationException` in such a case. But in doing so, the error field names wouldn't be prefixed with the object name (notice `"field": "user.password"` in the error response at the top of this page.).
+
+This is where Spring Lemon's `ExplicitConstraintViolationException` would be useful. It extends the standard JSR-303 ConstraintViolationException. Here is an example how it could be used:
+
+```java
+Set<ConstraintViolation<T>> violations = validator.validate(user);
+
+if (!violations.isEmpty())          
+    throw new ExplicitConstraintViolationException(violations, "user");
+```
+Spring Lemon has a handler for it, which would then prepend "user" before the field names.
+
+In fact, LexUtils has a `validate` utility to simplify things. Use it in your code just as below:
+
+```
+LexUtils.validate("user", user, UserUtils.UpdateValidation.class);
+```
+
+
+
