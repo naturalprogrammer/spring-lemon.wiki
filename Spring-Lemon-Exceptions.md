@@ -238,4 +238,8 @@ LexUtils
    .validate(form.isOk(), "msg4")
    .go()
 ```
-> Have a look at `LexUtils` (or, in fact, all `Le*Utils` classes) – there you'll find many essential utilities. 
+> Have a look at `LexUtils` (or, in fact, all `Le*Utils` classes) – there you'll find many essential utilities.
+
+### VersionException
+Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
+ 
