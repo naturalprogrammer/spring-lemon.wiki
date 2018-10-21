@@ -1,4 +1,4 @@
-`spring-lemon-exceptions` library translates exceptions that occur when processing requests into standard error responses.
+The `spring-lemon-exceptions` library translates exceptions that occur when processing requests into standard error responses.
 
 For example, when a `ConstraintViolationException` is thrown in your application due to a user inputting some invalid data, it would respond with the following `422` response:
 
@@ -176,7 +176,7 @@ So, when an exception occurs in our application, we should
 1. Translate it to an ErrorResponse by calling the `compose` method of the above ErrorResponseComposer
 1. Send the response to the client
 
-This job is not a part of `spring-lemon-exceptions` library, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in more specific modules that we'll discuss separately.
+This job is not a part of `spring-lemon-exceptions` module, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in more specific modules that we'll discuss separately.
 
 ### Customizing exceptionId
 
@@ -204,3 +204,38 @@ public ExceptionCodeMaker exceptionCodeMaker() {
 ```
 As you see, it'd return the name of the class. To override it, just provide your own ExceptionCodeMaker bean.
 
+## Exception classes
+
+spring-lemon-exception comes with a few handy exception classes that you can use in your code:
+
+1. MultiErrorException
+1. VersionException
+1. ExplicitConstraintViolationException
+
+In fact, these are well used in other modules of Spring Lemon.
+
+### MultiErrorException
+
+`MultiErrorException` can be used for holding multiple error messages and throwing them in batches. In other words, it facilitates doing validations as below:
+
+```java
+new MultiErrorException()
+   .httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)
+   .validate("fieldA", fieldA != 0, "msg1")
+   .validate("fieldA", fieldA < 10000, "msg2", 10000)
+   .validate("fieldB", fieldB.indexOf("foo") != -1, "msg3")
+   .validate(form.isOk(), "msg4")
+   .go()
+```
+
+For this particular example, we could have omitted `.httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)`, because that's the default. That would also have allowed us to use the `LexUtils.validate` facade, resulting in:
+
+```java
+LexUtils
+   .validate("fieldA", fieldA != 0, "msg1")
+   .validate("fieldA", fieldA < 10000, "msg2", 10000)
+   .validate("fieldB", fieldB.indexOf("foo") != -1, "msg3")
+   .validate(form.isOk(), "msg4")
+   .go()
+```
+> Have a look at `LexUtils` (or, in fact, all `Le*Utils` classes) – there you'll find many essential utilities. 
