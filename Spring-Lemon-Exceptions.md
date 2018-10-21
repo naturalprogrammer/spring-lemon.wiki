@@ -185,13 +185,13 @@ This job is not a part of `spring-lemon-exceptions` module, because it would be 
 
 ### Customizing exceptionId
 
-Did you notice the `"exceptionId": "ConstraintViolationException"` in the response example at the top of this page? The value, "ConstraintViolationException", was made by an `ExceptionCodeMaker`, which takes a Throwable and translates it to an ID.
+Did you notice the `"exceptionId": "ConstraintViolationException"` in the response example at the top of this page? The value, "ConstraintViolationException", was made by an `ExceptionIdMaker`, which takes a Throwable and translates it to an ID.
 
 ExceptionMaker interface looks as below:
 
 ```java
 @FunctionalInterface
-public interface ExceptionCodeMaker {
+public interface ExceptionIdMaker {
 
 	String make(Throwable t);
 }
@@ -201,13 +201,13 @@ A default implementation bean is provided in `LemonExceptionsAutoConfiguration` 
 
 ```java
 @Bean
-@ConditionalOnMissingBean(ExceptionCodeMaker.class)
-public ExceptionCodeMaker exceptionCodeMaker() {
+@ConditionalOnMissingBean(ExceptionIdMaker.class)
+public ExceptionIdMaker exceptionIdMaker() {
     
     return ex -> ex.getClass().getSimpleName();
 }
 ```
-As you see, it'd return the name of the class. To override it, just provide your own ExceptionCodeMaker bean.
+As you see, it'd return the name of the class. To override it, just provide your own ExceptionIdMaker bean.
 
 ## Exception classes
 
