@@ -269,7 +269,7 @@ LexUtils.validate("user", user, UpdateValidation.class, ...); // With validation
 
 Spring Lemon already comes with a rich set of exception handlers:
 
-![Spring Lemon exception handler hierarchy](https://pasteboard.co/HJqp8uJ.png)
+![Spring Lemon exception handler hierarchy](https://cdn.pbrd.co/images/HJqp8uJ.png)
 
 Depending on the modules you are using, some or all of these would already be available to you. However, you may need to code your own handlers for new exceptions types, or for overriding the existing handlers.
 
