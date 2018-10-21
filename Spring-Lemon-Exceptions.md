@@ -168,4 +168,15 @@ All built-in handlers are defined as `LOWEST_PRECEDENCE`, and so yours will get 
 
 ### ErrorResponseComposer
 
-All the things that we just discussed is coded in the `ErrorResponseComposer` class. Give that a look.
+All the things that we just discussed is coded in the `ErrorResponseComposer` class. In summary, it has a `compose` method that takes an exception, and then picks the right handler from the map of handlers it would have built on startup, and then uses it to make the ErrorResponse.
+
+### Catching the exceptions
+
+So, when an exception occurs in our application, we should
+
+1. Catch it
+1. Translate it to an ErrorResponse by calling the `compose` method of the above ErrorResponseComposer
+1. Send the response to the client
+
+This job is not a part of `spring-lemon-exceptions` library, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in other specific modules, which we'll dicsuss later.
+
