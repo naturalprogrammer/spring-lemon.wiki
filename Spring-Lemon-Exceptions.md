@@ -178,3 +178,29 @@ So, when an exception occurs in our application, we should
 
 This job is not a part of `spring-lemon-exceptions` library, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in more specific modules that we'll discuss separately.
 
+### Customizing exceptionId
+
+Did you notice the `"exceptionId": "ConstraintViolationException"` in the response example at the top of this page? The value, "ConstraintViolationException", was made by an `ExceptionCodeMaker`, which takes a Throwable and translates it to an ID.
+
+ExceptionMaker interface looks as below:
+
+```java
+@FunctionalInterface
+public interface ExceptionCodeMaker {
+
+	String make(Throwable t);
+}
+```
+
+A default implementation bean is provided in `LemonExceptionsAutoConfiguration` as below:
+
+```java
+@Bean
+@ConditionalOnMissingBean(ExceptionCodeMaker.class)
+public ExceptionCodeMaker exceptionCodeMaker() {
+    
+    return ex -> ex.getClass().getSimpleName();
+}
+```
+As you see, it'd return the name of the class. To override it, just provide your own ExceptionCodeMaker bean.
+
