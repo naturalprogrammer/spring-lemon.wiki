@@ -277,7 +277,7 @@ Spring Lemon already comes with a rich set of exception handlers:
 
 Depending on the modules you are using, some or all of these would already be available to you. However, for the exception types not covered above, or for overriding any of the above handlers, you may need to code your own handlers.
 
-To know how exactly to code your own handlers, let's take an example handler from Spring Lemon itself:
+To know how exactly to code your own handlers, let's take an example from Spring Lemon itself:
 
 ```java
 @Component
