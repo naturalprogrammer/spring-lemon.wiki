@@ -204,7 +204,14 @@ A default implementation bean is provided in `LemonExceptionsAutoConfiguration` 
 @ConditionalOnMissingBean(ExceptionIdMaker.class)
 public ExceptionIdMaker exceptionIdMaker() {
     
-    return ex -> ex.getClass().getSimpleName();
+    log.info("Configuring ExceptionIdMaker");
+    return ex -> {
+        
+        if (ex == null)
+            return null;
+        
+        return ex.getClass().getSimpleName();
+    };
 }
 ```
 As you see, it'd return the name of the class. To override it, just provide your own ExceptionIdMaker bean.
