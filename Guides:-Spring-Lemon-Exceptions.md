@@ -242,7 +242,7 @@ new MultiErrorException()
    .validateBean("profileForm", profileForm) // accummulates JSR-303 bean validation constraint violations, applying above groups
    .go(); // throws the exception if there are any errors accummulated      
 ```
-To make it look a bit nicer, LexUtils has three validate methods:
+To make it look a bit nicer, `LexUtils` has three `validate` methods:
 
 1. `LexUtils.validateField`: same as `new MultiErrorException().validateField`.
 1. `LexUtils.validate`: same as `new MultiErrorException().validate`.
@@ -253,7 +253,7 @@ To make it look a bit nicer, LexUtils has three validate methods:
         .validationGroups(validationGroups)
         .validateBean(beanName, bean)
     ```
-In summary, MultiErrorException is a single powerful tool to validate multiple beans or arbitrary conditions at one cycle.
+In summary, MultiErrorException is a single powerful tool to validate multiple beans and arbitrary conditions at one go.
 
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
