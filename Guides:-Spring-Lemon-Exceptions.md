@@ -1,4 +1,4 @@
-The `spring-lemon-exceptions` library translates exceptions that occur when processing requests into standard error responses.
+The `spring-lemon-exceptions` library translates exceptions that occur when processing requests into standard error responses. It also provides you utilities for doing REST API validation elegantly.
 
 For example, when a `ConstraintViolationException` is thrown in your application due to a user inputting some invalid data, it would respond with the following `422` response:
 
@@ -227,30 +227,36 @@ In fact, these are well used in other modules of Spring Lemon.
 
 ### MultiErrorException
 
-`MultiErrorException` can be used for holding multiple error messages and throwing them in batches. In other words, it facilitates doing validations as below:
+`MultiErrorException` facilitates accumulating multiple errors and throwing them at once. It also has many utility methods for doing manual validation, as well as JSR-303 bean validation. Here is an example usage:
 
 ```java
-new MultiErrorException()
-   .exceptionId("MultiErrorException")
-   .httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)
-   .validate("fieldA", fieldA != 0, "msg1")
-   .validate("fieldA", fieldA < 10000, "msg2", 10000)
-   .validate("fieldB", fieldB.indexOf("foo") != -1, "msg3")
-   .validate(form.isOk(), "msg4")
-   .go()
+    	new MultiErrorException()
+    	   .exceptionId("ConstraintViolationException") // optional; default is MultiErrorException
+    	   .httpStatus(HttpStatus.UNPROCESSABLE_ENTITY) // optional; default is UNPROCESSABLE_ENTITY
+    	   .validateField("fieldA", fieldA != 0, "msg1") // accumulates a field level error
+    	   .validateField("fieldA", fieldA < 10000, "msg2", 10000) // accumulates another field level error
+    	   .validateField("fieldB", fieldB.indexOf("foo") != -1, "msg3") // accumulates another field level error
+    	   .validate(form.isOk(), "msg4") // accumulates a form level error
+    	   .validateBean("userForm", form) // accummulates JSR-303 bean validation constraint violations
+    	   .validationGroups(... groups) // sets validation groups for forthcoming bean validations
+    	   .validateBean("profileForm", profileForm) // accummulates JSR-303 bean validation constraint violations, applying above groups
+    	   .go(); // throws the exception if there are any errors accummulated  	
 ```
-
-For this particular example, we could have omitted `.exceptionId("MultiErrorException")` and `.httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)`, because those are the defaults. That would also have allowed us to use the `LexUtils.validate` facade, resulting in:
+For this particular example, we could have omitted `.exceptionId("MultiErrorException")` and `.httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)`, because those are the defaults. That would also have allowed us to use the `LexUtils.validateField` facade, resulting in:
 
 ```java
 LexUtils
-   .validate("fieldA", fieldA != 0, "msg1")
-   .validate("fieldA", fieldA < 10000, "msg2", 10000)
-   .validate("fieldB", fieldB.indexOf("foo") != -1, "msg3")
+   .validateField("fieldA", fieldA != 0, "msg1")
+   .validateField("fieldA", fieldA < 10000, "msg2", 10000)
+   .validateField("fieldB", fieldB.indexOf("foo") != -1, "msg3")
    .validate(form.isOk(), "msg4")
    .go()
 ```
 > Have a look at `LexUtils` (or, in fact, all `Le*Utils` classes) – there you'll find many essential utilities.
+
+MultiErrorException also let's you do JSR-303 bean validation manually:
+
+
 
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
