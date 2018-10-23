@@ -321,3 +321,18 @@ For more examples, have a look at the other handlers in Spring Lemon.
 ## LexUtils
 
 `LexUtils` class provides you some vital static methods. Do have a look at its methods, how they are used in Spring Lemon code, and then use those in your code!
+
+## Our Recommendations On Validation
+
+Our general recommendations on validating request data would be:
+
+1. Use service layer method validation. [See here](https://www.naturalprogrammer.com/blog/1683463/spring-framework-rest-api-validation) for a detailed discussion.
+1. When service layer custom validation isn't supported by the framework, e.g. in WebFlux as of this writing, use the validate utility method in LexUtils, e.g.
+    ``` java
+    LexUtils.validate("updatedUser", updatedUser, UserUtils.UpdateValidation.class);`
+    ```
+1. For custom validation, define custom constraints for field level or form level. See `UniqueEmail` and `RetypePassword` of Spring Lemon for examples.
+1. For manual validation after the bean validation cycle, use [MultiErrorException](#multierrorexception).
+1. For mixing bean validation and manual validation in the same cycle, refer [this](#mixing-bean-validation-and-manual-validation) and related utilities.
+
+The last one is the most powerful pattern. If you want to use a single pattern, use just that.
