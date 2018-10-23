@@ -258,33 +258,6 @@ In summary, MultiErrorException is a single powerful tool to validate multiple b
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
 
-### Mixing Bean validation and manual validation
-
-Sometimes you may need to do some manual validation in addition to bean validation. For such cases, or for cases when you aren't able to do Spring's method validation (it's not supported in WebFlux as of this writing), you can use the `addErrors` method of MultiErrorException. Here is an example:
-
-```java
-@Autowired
-private LocalValidatorFactoryBean validator;
-
-...
-
-new MultiErrorException()
-    .exceptionId("ConstraintViolationException")
-    .addErrors(validator.validate(object1), "object1") // Bean validation
-    .addErrors(validator.validate(object2, validationGroupA, validationGroupB, ...), "object2") // Bean validation with validation groups
-    .validate("fieldA", fieldA != 0, "msg1")
-    .validate("fieldA", fieldA < 10000, "msg2", 10000)
-    .validate("fieldB", fieldB.indexOf("foo") != -1, "msg3")
-    .validate(form.isOk(), "msg4")
-    .go();
-```
-
-In cases when you don't want to mix manual and bean validations, but just want to do bean validation manually, LexUtils has a `validate` facade for it:
-
-```
-LexUtils.validate("user", user); // Without validation groups
-LexUtils.validate("user", user, UpdateValidation.class, ...); // With validation groups
-```
 ## Coding Exception Handlers
 
 Spring Lemon already comes with a rich set of exception handlers:
@@ -332,10 +305,9 @@ Our general recommendations on validating request data would be:
 1. Use service layer validation. [See here](https://www.naturalprogrammer.com/blog/1683463/spring-framework-rest-api-validation) for a detailed discussion.
 1. When service layer validation isn't supported by the framework, e.g. in WebFlux as of this writing, use this `validate` utility method in `LexUtils`:
     ``` java
-    LexUtils.validate("formName", formObj, ... validation groups, if any);`
+    LexUtils.validate("formName", formObj, ... validation groups if any);`
     ```
-1. For custom validations, define field-level and form-level custom annotations. See `@UniqueEmail` and `@RetypePassword` in Spring Lemon for examples.
-1. For manual validations after the bean validation cycle, use [MultiErrorException](#multierrorexception) and related utilities.
-1. For doing bean validations and manual validations together, follow [this pattern](#mixing-bean-validation-and-manual-validation).
+1. For common custom validations, define field-level and form-level custom annotations. See `@UniqueEmail` and `@RetypePassword` in Spring Lemon for examples.
+1. For manual validations after the bean validation cycle, or for doing bean validations and manual validations together, use [MultiErrorException](#multierrorexception).
 
 The last one is the most powerful pattern. If you want to use a single pattern, use just that.
