@@ -230,33 +230,30 @@ In fact, these are well used in other modules of Spring Lemon.
 `MultiErrorException` facilitates accumulating multiple errors and throwing them at once. It also has many utility methods for doing manual validation, as well as JSR-303 bean validation. Here is an example usage:
 
 ```java
-    	new MultiErrorException()
-    	   .exceptionId("ConstraintViolationException") // optional; default is MultiErrorException
-    	   .httpStatus(HttpStatus.UNPROCESSABLE_ENTITY) // optional; default is UNPROCESSABLE_ENTITY
-    	   .validateField("fieldA", fieldA != 0, "msg1") // accumulates a field level error
-    	   .validateField("fieldA", fieldA < 10000, "msg2", 10000) // accumulates another field level error
-    	   .validateField("fieldB", fieldB.indexOf("foo") != -1, "msg3") // accumulates another field level error
-    	   .validate(form.isOk(), "msg4") // accumulates a form level error
-    	   .validateBean("userForm", form) // accummulates JSR-303 bean validation constraint violations
-    	   .validationGroups(... groups) // sets validation groups for forthcoming bean validations
-    	   .validateBean("profileForm", profileForm) // accummulates JSR-303 bean validation constraint violations, applying above groups
-    	   .go(); // throws the exception if there are any errors accummulated  	
+new MultiErrorException()
+   .exceptionId("ConstraintViolationException") // optional; default is MultiErrorException
+   .httpStatus(HttpStatus.UNPROCESSABLE_ENTITY) // optional; default is UNPROCESSABLE_ENTITY
+   .validateField("fieldA", fieldA != 0, "msg1") // accumulates a field level error
+   .validateField("fieldA", fieldA < 10000, "msg2", 10000) // accumulates another field level error
+   .validateField("fieldB", fieldB.indexOf("foo") != -1, "msg3") // accumulates another field level error
+   .validate(form.isOk(), "msg4") // accumulates a form level error
+   .validateBean("userForm", form) // accummulates JSR-303 bean validation constraint violations
+   .validationGroups(groups...) // sets validation groups for forthcoming bean validations
+   .validateBean("profileForm", profileForm) // accummulates JSR-303 bean validation constraint violations, applying above groups
+   .go(); // throws the exception if there are any errors accummulated      
 ```
-For this particular example, we could have omitted `.exceptionId("MultiErrorException")` and `.httpStatus(HttpStatus.UNPROCESSABLE_ENTITY)`, because those are the defaults. That would also have allowed us to use the `LexUtils.validateField` facade, resulting in:
+To make it look a bit nicer, LexUtils has three validate methods:
 
-```java
-LexUtils
-   .validateField("fieldA", fieldA != 0, "msg1")
-   .validateField("fieldA", fieldA < 10000, "msg2", 10000)
-   .validateField("fieldB", fieldB.indexOf("foo") != -1, "msg3")
-   .validate(form.isOk(), "msg4")
-   .go()
-```
-> Have a look at `LexUtils` (or, in fact, all `Le*Utils` classes) – there you'll find many essential utilities.
-
-MultiErrorException also let's you do JSR-303 bean validation manually:
-
-
+1. `LexUtils.validateField`: same as `new MultiErrorException().validateField`.
+1. `LexUtils.validate`: same as `new MultiErrorException().validate`.
+1. `LexUtils.validateBean(beanName, bean, validationGroups)`: same as below
+    ```java
+    new MultiErrorException()
+        .exceptionId("ConstraintViolationException")
+        .validationGroups(validationGroups)
+        .validateBean(beanName, bean)
+    ```
+In summary, MultiErrorException is a single powerful tool to validate multiple beans or arbitrary conditions at one cycle.
 
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
