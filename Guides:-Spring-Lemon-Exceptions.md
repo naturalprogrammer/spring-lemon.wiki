@@ -326,13 +326,13 @@ For more examples, have a look at the other handlers in Spring Lemon.
 
 Our general recommendations on validating request data would be:
 
-1. Use service layer method validation. [See here](https://www.naturalprogrammer.com/blog/1683463/spring-framework-rest-api-validation) for a detailed discussion.
-1. When service layer custom validation isn't supported by the framework, e.g. in WebFlux as of this writing, use the validate utility method in LexUtils, e.g.
+1. Use service layer validation. [See here](https://www.naturalprogrammer.com/blog/1683463/spring-framework-rest-api-validation) for a detailed discussion.
+1. When service layer validation isn't supported by the framework, e.g. in WebFlux as of this writing, use this `validate` utility method in `LexUtils`:
     ``` java
-    LexUtils.validate("updatedUser", updatedUser, UserUtils.UpdateValidation.class);`
+    LexUtils.validate("formName", formObj, ... validation groups, if any);`
     ```
-1. For custom validation, define custom constraints for field level or form level. See `UniqueEmail` and `RetypePassword` of Spring Lemon for examples.
-1. For manual validation after the bean validation cycle, use [MultiErrorException](#multierrorexception).
-1. For mixing bean validation and manual validation in the same cycle, refer [this](#mixing-bean-validation-and-manual-validation) and related utilities.
+1. For custom validations, define field-level and form-level custom annotations. See `@UniqueEmail` and `@RetypePassword` in Spring Lemon for examples.
+1. For manual validations after the bean validation cycle, use [MultiErrorException](#multierrorexception) and related utilities.
+1. For doing bean validations and manual validations together, follow [this pattern](#mixing-bean-validation-and-manual-validation).
 
 The last one is the most powerful pattern. If you want to use a single pattern, use just that.
