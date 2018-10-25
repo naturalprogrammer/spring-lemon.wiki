@@ -16,3 +16,9 @@ Spring Lemon consists of the following libraries:
                 * [spring-lemon-reactive](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Reactive-Guide): For developing Spring WebFlux (reactive) MongoDB monolith or auth-microservice
 
 Depending on your needs, you can use any of these. For example, `spring-lemon-exceptions` would be very useful in almost all Spring API projects.
+
+## How-to Guides
+
+* Reactive microservices using Spring Lemon - coming soon
+* Non-reactive microservices using Spring Lemon - coming soon
+* ...
