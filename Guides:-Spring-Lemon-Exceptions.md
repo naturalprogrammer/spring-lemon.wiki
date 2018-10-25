@@ -253,7 +253,7 @@ To make it look a bit nicer, `LexUtils` has three `validate` methods:
         .validationGroups(validationGroups)
         .validateBean(beanName, bean)
     ```
-In summary, MultiErrorException is a single powerful tool to validate multiple beans and arbitrary conditions at one go.
+In summary, MultiErrorException is a single powerful tool to validate multiple beans and arbitrary conditions at one go. **If you want to use a single and simple validation pattern, just use this**.
 
 ### VersionException
 Throw the `VersionException` in cases like optimistic locking failure. Find its usage in Spring Lemon source to know more about it.
