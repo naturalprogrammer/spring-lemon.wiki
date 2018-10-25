@@ -1,6 +1,6 @@
 # Spring Lemon Official Documentation
 
-First have a look at the [home page](https://github.com/naturalprogrammer/spring-lemon) of the project for an introduction, getting started guide, example applications, books, video tutorials, how to seek help etc..
+First have a look at [project home page](https://github.com/naturalprogrammer/spring-lemon) for an introduction, getting started guide, example applications, books, video tutorials, how to seek help etc..
 
 ## Modules Documentation
 
