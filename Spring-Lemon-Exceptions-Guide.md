@@ -150,9 +150,9 @@ How does Spring Lemon know which handler to use for an exception?
 
 Did you notice the `getExceptionClass` method above? That tells Spring Lemon the exception type a particular handler would handle.
 
-When the application starts, Spring Lemon injects all the exception handler beans into a map, with the key as the exception types. Technically it's a `Map<Class, AbstractExceptionHandler>`.
+When the application starts, Spring Lemon has an `ErrorResponseComposer` that injects all the exception handler beans into a map, with the key as the exception types. Technically it's a `Map<Class, AbstractExceptionHandler>`.
 
-Then, when an exception is caught, its type is searched in that map. That's how a handler is chosen.
+Then, when an exception is caught, `ErrorResponseComposer` searches for its type in that map. That's how a handler is chosen.
 
 ### Overriding built-in handlers
 
