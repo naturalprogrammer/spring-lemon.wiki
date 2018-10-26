@@ -4,7 +4,7 @@ First have a look at [project home page](https://github.com/naturalprogrammer/sp
 
 ## Modules Documentation
 
-Spring Lemon consists of the following libraries:
+Spring Lemon consists of the following libraries. Click on a link below to read the documentation of that module.
 
 * [spring-lemon-exceptions](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Exceptions-Guide): Useful for elegant exception handling and validation in any Spring project
     * [spring-lemon-commons](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Commons-Guide): Common for all things below
