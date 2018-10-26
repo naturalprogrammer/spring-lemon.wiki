@@ -1,10 +1,4 @@
-> [Click here](https://www.naturalprogrammer.com/p/spring-lemon-restful-web-services-development) to get the video tutorial FREE for now.
-
-# Introduction
 > [Official Documentation](https://github.com/naturalprogrammer/spring-lemon/wiki) now available!
-## BREAKING CHANGES
-
-Refer to [release notes](https://github.com/naturalprogrammer/spring-lemon/releases) for breaking changes.
 
 ## What is Spring Lemon
 _Spring Lemon_ is a library containing the essential configurations and code needed for developing REST APIs and microservices (both reactive and non-reactive) using Spring Framework and Spring Boot. It also contains a production-grade, extensible user module having features like sign up, sign in, social signup/in, stateless JWT token authentication, verify email, update profile, forgot password, change password, change email, captcha validation etc..
@@ -12,6 +6,9 @@ _Spring Lemon_ is a library containing the essential configurations and code nee
 You can know more about Spring Lemon [here](https://github.com/naturalprogrammer/spring-lemon).
 
 ## About this guide
+
+> [Click here](https://www.naturalprogrammer.com/p/spring-lemon-restful-web-services-development) to get the video version FREE for now.
+
 In this guide, we are going to walk through developing an example RESTful JSON Web Service using Spring Lemon. The finished application would be similar to the [Lemon Demo JPA](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-jpa) application. For seeing it in action, you can use the [Demo AngularJS front-end](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-angularjs) application.
 
 Watch [this video](https://youtu.be/6mNg-Feq8CY) to see how the finished application is going to look like.
