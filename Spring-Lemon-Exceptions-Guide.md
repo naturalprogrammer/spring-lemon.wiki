@@ -156,7 +156,7 @@ Then, when an exception is caught, `ErrorResponseComposer` searches for its type
 
 ### Overriding built-in handlers
 
-When Spring Lemon finds multiple handlers for the same exception type, it picks the one with highest precedence. So, if you want to override a built-in handler, define yours with a higher precedence, as below:
+When ErrorResponseComposer finds multiple handlers for the same exception type, it picks the one with highest precedence. So, if you want to override a built-in handler, define yours with a higher precedence, as below:
 
 ```java
 @Component
@@ -178,10 +178,10 @@ All built-in handlers are defined as `LOWEST_PRECEDENCE`, and so yours will get 
 So, when an exception occurs in our application, we should
 
 1. Catch it
-1. Translate it to an ErrorResponse by calling the `compose` method of the above ErrorResponseComposer
+1. Translate it to an ErrorResponse by calling the `compose` method of `ErrorResponseComposer`
 1. Send the response to the client
 
-This job is not a part of `spring-lemon-exceptions` module, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in more specific modules that we'll discuss separately.
+Catching the exception and sending the composed response is not a part of this `spring-lemon-exceptions` module, because it would be different for different environments. E.g., WebFlux applications would do it differently than WebMvc applications. So, Spring Lemon has this in more specific modules that we'll discuss separetely.
 
 ### Customizing exceptionId
 
