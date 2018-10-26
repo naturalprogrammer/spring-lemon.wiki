@@ -171,7 +171,7 @@ All built-in handlers are defined as `LOWEST_PRECEDENCE`, and so yours will get 
 
 ### ErrorResponseComposer
 
-All the things that we just discussed is coded in the `ErrorResponseComposer` class. In summary, it has a `compose` method that takes an exception, and then picks the right handler from the map of handlers it would have built on startup, and then uses it to make the ErrorResponse.
+`ErrorResponseComposer` is the class that picks the right handler from the map of handlers it would have built on startup, and then uses it to make the ErrorResponse.
 
 ### Catching the exceptions
 
