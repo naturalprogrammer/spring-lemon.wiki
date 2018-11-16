@@ -6,7 +6,7 @@
 
 Spring Lemon comes with `LemonJwsService` and `LemonJweService`, which are used for creating and parsing JWS and JWE tokens respectively. They use [Nimbus JOSE + JWT](https://connect2id.com/products/nimbus-jose-jwt) under the hood.
 
-## BlueTokenService and GreenTokenService
+## BlueTokenService and GreenTokenService interfaces
 
 `LemonJwsService` and `LemonJweService` aren't used directly in other Spring Lemon modules. Instead, BlueTokenService and GreenTokenService, two interfaces implemented by `LemonJwsService` and `LemonJweService` respectively, are used.
 
