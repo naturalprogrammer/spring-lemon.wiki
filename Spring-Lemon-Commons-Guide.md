@@ -8,7 +8,7 @@ Spring Lemon comes with `LemonJwsService` and `LemonJweService`, which are used 
 
 ## BlueTokenService and GreenTokenService interfaces
 
-LemonJwsService and LemonJweService aren't used directly in other Spring Lemon modules. Instead, `BlueTokenService` and `GreenTokenService`, two interfaces implemented by LemonJwsService and LemonJweService respectively, are used.
+LemonJwsService and LemonJweService aren't used directly in Spring Lemon. Instead, `BlueTokenService` and `GreenTokenService`, two interfaces implemented by LemonJwsService and LemonJweService respectively, are used.
 
 Spring Lemon uses BlueTokenService for creating/parsing authorization tokens, and GreenTokenService for creating/parsing other tokens (like forgot-password token). They are defined as beans in `LemonCommonsAutoConfiguration`, as below:
 
