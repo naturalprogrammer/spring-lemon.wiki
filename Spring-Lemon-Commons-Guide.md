@@ -2,7 +2,7 @@
 
 `spring-lemon-commons` is second in the Spring Lemon [module hierarchy](https://github.com/naturalprogrammer/spring-lemon#libraries-hierarchy). It includes [spring-lemon-exceptions](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Exceptions-Guide) and adds some common features that are useful in other modules, which are discussed below.
 
-## `LemonJwsService` and `LemonJweService` for creating and parsing JWTs
+## LemonJwsService and LemonJweService classes
 
 Spring Lemon comes with `LemonJwsService` and `LemonJweService`, which are used for creating and parsing JWS and JWE tokens respectively. They use [Nimbus JOSE + JWT](https://connect2id.com/products/nimbus-jose-jwt) under the hood.
 
