@@ -109,3 +109,7 @@ To understand how it works, have a look at `CaptchaValidator`, `AbstractUser` an
 ## Other validation constraints
 
 Spring Lemon Commons also comes with a couple of more validation constraints, viz. `@Password` and `@RetypePassword`. To know more, peep inside the `com.naturalprogrammer.spring.lemon.commons.validation` package.
+
+## LecUtils
+
+Last but not the least, do have a look at the `LecUtils` class! It has many handy utility methods.
