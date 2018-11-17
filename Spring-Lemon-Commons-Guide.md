@@ -57,3 +57,9 @@ For more details, look at the source code of `LemonPermissionEvaluator`, as well
 ## LemonProperties
 
 All [Spring Lemon related properties](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon#setting-up-applicationyml)  are injected into the `LemonProperties` bean.
+
+## AbstractAuditorAware
+
+`AbstractAuditorAware` is a base implementation of Spring Data's [AuditorAware](https://docs.spring.io/spring-data/commons/docs/current/reference/html/#auditing.auditor-aware), which is sub-classed in specific modules.
+
+Notice that it expects an `IdConverter` bean, which as well is provided those specific modules.
