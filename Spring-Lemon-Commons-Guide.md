@@ -1,5 +1,3 @@
-## Under construction ..
-
 `spring-lemon-commons` is second in the Spring Lemon [module hierarchy](https://github.com/naturalprogrammer/spring-lemon#libraries-hierarchy). It includes [spring-lemon-exceptions](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Exceptions-Guide) and adds some common features that are useful in other modules, which are discussed below.
 
 ## LemonJwsService and LemonJweService classes
