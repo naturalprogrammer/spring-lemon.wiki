@@ -27,5 +27,21 @@ public GreenTokenService greenTokenService(LemonProperties properties) throws Ke
     return new LemonJweService(properties.getJwt().getSecret());
 }
 ```
-Noticed the `@ConditionalOnMissingBean` annotation above? So, if you want to replace the implementations, just define your beans.
+Noticed the `@ConditionalOnMissingBean` annotations above? So, if you want to replace the implementations, just define your beans.
 
+## LemonPermissionEvaluator
+
+Do you know that Spring Security provides a [hasPermission](https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#el-common-built-in) expression, which can be used as below:
+
+``` java
+@PreAuthorize("hasPermission(#fooParam, 'xyz')")
+public void doSomething(Foo fooParam) {
+```
+
+The above would ensure that the current user has `xyz` permission for the `fooParam` object – otherwise an AccessDeniedException would be thrown.
+
+But for this to work, you'll need to provide an implementation of the [PermissionEvaluator](https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#el-permission-evaluator) interface.
+
+`LemonPermissionEvaluator` is such an implementation that Spring Lemon comes with, which delegates the task to a `hasPermission` method of the object under check. So, the object under check (Foo in the above case) should have implemented `PermissionEvaluatorEntity`, thus having a hasPermission method.
+
+For more details, look at the source code of `LemonPermissionEvaluator`, as well as `AbstractUser.hasPermission` method.
