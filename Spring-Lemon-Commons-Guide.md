@@ -63,3 +63,7 @@ All [Spring Lemon related properties](https://github.com/naturalprogrammer/sprin
 `AbstractAuditorAware` is a base implementation of Spring Data's [AuditorAware](https://docs.spring.io/spring-data/commons/docs/current/reference/html/#auditing.auditor-aware), which is sub-classed in specific modules.
 
 Notice that it expects an `IdConverter` bean, which as well is provided those specific modules.
+
+## Exception handlers
+
+Spring Lemon Commons comes with a bunch of [exception handlers](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Exceptions-Guide#exception-handlers), which are coded in the _com.naturalprogrammer.spring.lemon.commons.exceptions.handlers_ package.
