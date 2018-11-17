@@ -70,7 +70,7 @@ Spring Lemon Commons comes with a bunch of [exception handlers](https://github.c
 
 ## Sending mails
 
-Spring Lemon sends mails by using a bean that implements its `MailSender` interface. It comes with a couple of implementations, viz `MockMailSender` and `SmtpMailSender`. These are configured in LemonCommonsAutoConfiguration class, as below:
+Spring Lemon sends mails by using a bean that implements its `MailSender` interface. It comes with a couple of implementations, viz. `MockMailSender` and `SmtpMailSender`. These are configured in LemonCommonsAutoConfiguration, as below:
 
 ``` java
 @Bean
@@ -92,5 +92,4 @@ public MailSender<?> smtpMailSender(JavaMailSender javaMailSender) {
 
 So, providing [SMTP configuration properties](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon#optional---sending-emails) in your application will have the SmtpMailSender configured. Otherwise the MockMailSender will be configured, which just writes the mail to the log.
 
-As like most other Spring Lemon beans, you can configure your own bean to replace Spring Lemon's.
-
+As like most other Spring Lemon beans, providing your own will replace Spring Lemon's.
