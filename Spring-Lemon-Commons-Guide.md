@@ -93,3 +93,19 @@ public MailSender<?> smtpMailSender(JavaMailSender javaMailSender) {
 So, providing [SMTP configuration properties](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon#optional---sending-emails) in your application will have the SmtpMailSender configured. Otherwise the MockMailSender will be configured, which just writes the mail to the log.
 
 As like most other Spring Lemon beans, providing your own will replace Spring Lemon's.
+
+## Captcha Validation
+
+Spring Lemon supports Google [reCAPTCHA v2](https://developers.google.com/recaptcha/docs/display) validation by providing a `@Captcha` constraint, which can be used in a command object as below:
+```
+public class SignupForm {
+    ...
+    @Captcha
+    private String captchaResponse;
+}
+```
+To understand how it works, have a look at `CaptchaValidator`, `AbstractUser` and the demo projects.
+
+## Other validation constraints
+
+Spring Lemon Commons also comes with a couple of more validation constraints, viz. `@Password` and `@RetypePassword`. To know more, peep inside the `com.naturalprogrammer.spring.lemon.commons.validation` package.
