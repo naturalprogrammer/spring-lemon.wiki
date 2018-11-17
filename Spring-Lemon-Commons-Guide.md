@@ -49,3 +49,7 @@ For more details, look at the source code of `LemonPermissionEvaluator`, as well
 ## LemonPrincipal
 
 `LemonPrincipal` is the class that holds the Spring Security principal. To be able to support both form as well as OAuth2/OIDC logins, it implements both `UserDetails` and `OidcUser`.
+
+## UserDto
+
+`UserDto` is meant for holding current user data. It's a field in `LemonPrincipal`.
