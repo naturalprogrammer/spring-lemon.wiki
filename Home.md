@@ -2,6 +2,10 @@
 
 First have a look at [project home page](https://github.com/naturalprogrammer/spring-lemon) for an introduction, getting started guide, example applications, books, video tutorials, how to seek help etc..
 
+## Getting Started Guide
+
+See [here](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon).
+
 ## Modules
 
 Spring Lemon consists of the following modules. Click on a link below to read the documentation of that module.
