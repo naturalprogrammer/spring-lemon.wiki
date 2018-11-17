@@ -52,4 +52,4 @@ For more details, look at the source code of `LemonPermissionEvaluator`, as well
 
 ## UserDto
 
-`UserDto` is meant for holding current user data. It's a field in `LemonPrincipal`.
+`UserDto` is meant for holding current user data. It's also used as the return value in some of the Spring Lemon endpoints.
