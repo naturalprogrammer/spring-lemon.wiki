@@ -67,3 +67,30 @@ Notice that it expects an `IdConverter` bean, which as well is provided those sp
 ## Exception handlers
 
 Spring Lemon Commons comes with a bunch of [exception handlers](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Exceptions-Guide#exception-handlers), which are coded in the _com.naturalprogrammer.spring.lemon.commons.exceptions.handlers_ package.
+
+## Sending mails
+
+Spring Lemon sends mails by using a bean that implements its `MailSender` interface. It comes with a couple of implementations, viz `MockMailSender` and `SmtpMailSender`. These are configured in LemonCommonsAutoConfiguration class, as below:
+
+``` java
+@Bean
+@ConditionalOnMissingBean(MailSender.class)
+@ConditionalOnProperty(name="spring.mail.host", havingValue="foo", matchIfMissing=true)
+public MailSender<?> mockMailSender() {
+
+    return new MockMailSender();
+}
+
+@Bean
+@ConditionalOnMissingBean(MailSender.class)
+@ConditionalOnProperty("spring.mail.host")
+public MailSender<?> smtpMailSender(JavaMailSender javaMailSender) {
+	
+    return new SmtpMailSender(javaMailSender);
+}
+```
+
+So, providing [SMTP configuration properties](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon#optional---sending-emails) in your application will have the SmtpMailSender configured. Otherwise the MockMailSender will be configured, which just writes the mail to the log.
+
+As like most other Spring Lemon beans, you can configure your own bean to replace Spring Lemon's.
+
