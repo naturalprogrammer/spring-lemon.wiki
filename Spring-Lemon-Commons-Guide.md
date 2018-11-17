@@ -106,7 +106,7 @@ public class SignupForm {
 ```
 To understand how it works, have a look at `CaptchaValidator`, `AbstractUser` and the demo projects.
 
-## Other validation constraints
+## Other Validation Constraints
 
 Spring Lemon Commons also comes with a couple of more validation constraints, viz. `@Password` and `@RetypePassword`. To know more, peep inside the `com.naturalprogrammer.spring.lemon.commons.validation` package.
 
