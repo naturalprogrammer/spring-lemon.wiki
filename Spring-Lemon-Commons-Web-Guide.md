@@ -36,7 +36,7 @@ Security configurations of Spring Lemon web applications are coded in the `Lemon
     ````
 1. URL based authorization configuration to expose all endpoints to everyone (`.mvcMatchers("/**").permitAll()`). Spring Lemon expects that you'll secure your service layer by using method security. For examples, see `LemonService` and `LemonReactiveService`.
 
-You can override any of the above configurations. To do so, subclass LemonWebSecurityConfig, override the methods you want, and configure that as a component.
+You can override any of the above configurations by subclassing LemonWebSecurityConfig and configuring it as a component, overriding the methods you want.
 
 ### Bearer Token Authentication
 
