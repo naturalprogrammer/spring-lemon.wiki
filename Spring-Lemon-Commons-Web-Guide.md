@@ -1,5 +1,3 @@
-## Under construction ..
-
 `spring-lemon-commons-web` includes _spring-lemon-commons_, and adds Spring MVC (non-reactive web) application development features, which are discussed below.
 
 ## Suffixing JSON responses with ")]}',\n"
@@ -51,3 +49,11 @@ could be
 1. When a request comes with the above authorization token, build a full-token (with the `userDto` embedded) in the gateway service, and use that token when forwarding the request to the services.
 
 Confused? See our [demo microservices](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources) to get clarity.
+
+## LemonWebAuditorAware
+
+`LemonWebAuditorAware` is the Spring MVC implementation of spring-lemon-commons' [AbstractAuditorAware](https://github.com/naturalprogrammer/spring-lemon/wiki/Spring-Lemon-Commons-Guide#abstractauditoraware).
+
+## LecwUtils
+
+`LecwUtils` contains a couple of useful utility methods, like `currentUser()`.
