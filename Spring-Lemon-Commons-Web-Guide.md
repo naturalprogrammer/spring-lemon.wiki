@@ -11,3 +11,27 @@ lemon.enabled.json-prefix=true
 ## Exception Handling
 
 The `com.naturalprogrammer.spring.lemon.commonsweb.exceptions` package contains classes that catch exceptions and then delegate the handling to the `spring-lemon-exceptions` module. Specifically, it has a controller advice, as well as overridden ErrorAttribute and ErrorController classes. Refer [this](https://www.naturalprogrammer.com/courses/332639/lectures/5397631) for a detailed discussion.
+
+## Security Configuration
+
+Security configurations of Spring Lemon web applications are coded in the `LemonWebSecurityConfig` bean. So, unless you provide your own `LemonWebSecurityConfig` implementation, your application will have the following:
+
+1. Statelessness
+1. No `/logout` endpoint (we are stateless)
+1. Responding with 403 Forbidden in case of authorization errors
+1. Bearer token authentication
+1. CSRF disabled (we are stateless)
+1. CORS configured as per the given properties. Defaults are given below, which you can of course override in your application.yml:
+    ````
+    lemon:
+        cors:
+
+            # Comma separated values of CORS allowedOrigins
+            # If this property is not given, CORS is not configured
+            allowed-origins: http://localhost:9000
+
+            # To override anything below, uncomment and update
+            # allowed-methods: GET,HEAD,POST,PUT,DELETE,TRACE,OPTIONS,PATCH
+            # allowed-headers: Accept,Accept-Encoding,Accept-Language,Cache-Control,Connection,Content-Length,Content-Type,Cookie,Host,Origin,Pragma,Referer,User-Agent,x-requested-with,Authorization
+            # exposed-headers: Cache-Control,Connection,Content-Type,Date,Expires,Pragma,Server,Set-Cookie,Transfer-Encoding,X-Content-Type-Options,X-XSS-Protection,X-Frame-Options,X-Application-Context,Lemon-Authorization
+            # max-age: 3600
