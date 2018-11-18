@@ -42,12 +42,12 @@ You can override any of the above configurations. To do so, subclass LemonWebSec
 
 ### Bearer Token Authentication
 
-For token authentication, Spring Lemon comes with `LemonCommonsWebTokenAuthenticationFilter`. It tries to parse a `userDto` out of the token. If not found, it calls a protected `fetchUserDto` method. _fetchUserDto_ just throws an exception, but it's overridden in the `spring-lemon-jpa` and `spring-lemon-reactive` modules (which we'll discuss later), which fetch the _userDto_ from database. So, a token creation and usage pattern – say in a microservices architecture – 
+For token authentication, Spring Lemon comes with `LemonCommonsWebTokenAuthenticationFilter`. It tries to parse a `userDto` out of the token. If not found, it calls a protected `fetchUserDto` method. _fetchUserDto_ just throws an exception, but it's overridden in the `spring-lemon-jpa` and `spring-lemon-reactive` modules (which we'll discuss later), which fetch the _userDto_ from database. So, a token creation/usage pattern – say in a microservices architecture – 
 could be
 
 1. Let the _auth-service_ use `spring-lemon-jpa` or `spring-lemon-reactive` (which would fetch the _userDto_ from its database).
-1. Let other services use `spring-lemon-commons-web` or `spring-lemon-commons-reactive`, which expect the _userDto_ embedded in the token as a claim.
+1. Let other services use `spring-lemon-commons-web` or `spring-lemon-commons-reactive`, which expect the _userDto_ embedded in the token.
 1. When someone logs in, issue a JWT with username as the subject, but without any userDto claim
 1. When a request comes with the above authorization token, build a full-token (with the `userDto` embedded) in the gateway service, and use that token when forwarding the request to the services.
 
-Confused? See our [demo applications](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources) to get clarity.
+Confused? See our [demo microservices](https://github.com/naturalprogrammer/spring-lemon#documentation-and-resources) to get clarity.
