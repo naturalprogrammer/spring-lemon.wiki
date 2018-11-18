@@ -35,3 +35,7 @@ Security configurations of Spring Lemon web applications are coded in the `Lemon
             # allowed-headers: Accept,Accept-Encoding,Accept-Language,Cache-Control,Connection,Content-Length,Content-Type,Cookie,Host,Origin,Pragma,Referer,User-Agent,x-requested-with,Authorization
             # exposed-headers: Cache-Control,Connection,Content-Type,Date,Expires,Pragma,Server,Set-Cookie,Transfer-Encoding,X-Content-Type-Options,X-XSS-Protection,X-Frame-Options,X-Application-Context,Lemon-Authorization
             # max-age: 3600
+    ````
+1. URL based authorization configuration to expose all endpoints to everyone (`.mvcMatchers("/**").permitAll()`). Spring Lemon expects that you'll secure your service layer by using method security. For examples, see `LemonService` and `LemonReactiveService`.
+
+You can override any of the above configurations. To do so, subclass LemonWebSecurityConfig, override the methods you want, and configure that as a component.
