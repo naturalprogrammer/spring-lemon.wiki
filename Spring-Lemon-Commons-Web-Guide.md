@@ -2,7 +2,7 @@
 
 ## Suffixing JSON responses with ")]}',\n"
 
-To prevent some JSON attacks, many APIs like to suffix all their JSON responses with `)]}',\n`. Spring Lemon will do that for you if you just provide a property `lemon.enabled.json-prefix`, e.g. add this to your application.properties:
+To prevent some JSON attacks, many APIs suffix all JSON responses with `)]}',\n`. If you want to do that in your Spring Lemon application, just provide a property `lemon.enabled.json-prefix` – e.g. add this to your application.properties:
 ```
 lemon.enabled.json-prefix=true
 ```
