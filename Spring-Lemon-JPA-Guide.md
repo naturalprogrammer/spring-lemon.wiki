@@ -2,4 +2,11 @@
 
 ## AbstractUser
 
-`AbstractUser` is the base class of your User entity.
+`AbstractUser` comes with the essential user fields, such as _email_ and _password_. Your User entity should inherit this. To know how, refer to the [getting started giude](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon).
+
+### Adding roles to your application
+
+The `roles` field of AbstractUser holds all the user roles. It's a set of String, and so you're free to add any custom roles you may want to use in your application.
+
+
+
