@@ -12,9 +12,14 @@ The `roles` field of AbstractUser holds all the user roles. It's a set of String
 
 `LemonJpaSecurityConfig`, along all the helper beans in the `com.naturalprogrammer.spring.lemon.security` package, are responsible for configuring security of your application. This package is packed with many beautiful features, like stateless social signup/login.
 
-And it's quite customizable — you can provide your own bean to override a built-in one. A simple example is `MySecurityConfig` in the _lemon-demo-jpa_ project.
+And it's quite customizable — provide your own bean to override a built-in one. A simple example is `MySecurityConfig` in the _lemon-demo-jpa_ project.
 
 ## Email Validation for Uniqueness
 
 `UniqueEmail` and `UniqueEmailValidator` define a constraint that's used in `AbstractUser` for ensuring uniqueness of emails of the user.
 
+## LemonController and LemonService
+
+`LemonController` and `LemonService` classes define a user-module API. You'll need to extend these. To know how, refer to the [getting started guide](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon).
+
+_LemonService_ is composed of many protected methods, which could be overridden for any customization.
