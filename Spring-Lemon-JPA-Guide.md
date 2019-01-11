@@ -10,7 +10,7 @@ The `roles` field of AbstractUser holds all the user roles. It's a set of String
 
 ## Security configuration
 
-`LemonJpaSecurityConfig`, along all the helper beans in the `com.naturalprogrammer.spring.lemon.security` package, are responsible for configuring security of your application.
+`LemonJpaSecurityConfig`, along all the helper beans in the `com.naturalprogrammer.spring.lemon.security` package, are responsible for configuring security of your application. This package is packed with many beautiful features, like stateless social signup/login. And it's quite customizable — you can provide your own bean to override a built-in one.
 
 
 
