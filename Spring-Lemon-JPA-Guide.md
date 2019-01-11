@@ -23,3 +23,7 @@ And it's quite customizable — provide your own bean to override a built-in one
 `LemonController` and `LemonService` classes define a user-module API. You'll need to extend these. To know how, refer to the [getting started guide](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon).
 
 _LemonService_ is composed of many protected methods, which could be overridden for any customization.
+
+## LemonUtils
+
+`LemonUtils` contains a couple of utility methods, e.g. for logging in a user programmatically.
