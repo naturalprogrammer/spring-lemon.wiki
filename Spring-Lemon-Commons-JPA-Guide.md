@@ -7,3 +7,7 @@
 ## How to execute some code only after successful commit
 
 Sometimes you'll need to execute some code only after a successful database commit. For example, you should send verification mail to a user only after his registration data is committed to the database. Use `LecjUtils.afterCommit` method in such cases.
+
+## How to ensure that some data being updated isn't stale
+
+`LecjUtils.ensureCorrectVersion` can be used for ensuring some data isn't stale, particularly after an edit request received from front-end. Check out how it's used when editing a user, in `LemonService.updateUser`.
