@@ -42,7 +42,7 @@ But for this to work, you'll need to provide an implementation of the [Permissio
 
 `LemonPermissionEvaluator` is such an implementation that Spring Lemon comes with, which delegates the task to a `hasPermission` method of the object under check. So, the object under check (Foo in the above case) should have implemented `PermissionEvaluatorEntity`, thus having a hasPermission method.
 
-For more details, look at the source code of `LemonPermissionEvaluator`, as well as `AbstractUser.hasPermission` method.
+For more details, look at the source code of `LemonPermissionEvaluator`, as well as `AbstractUser.hasPermission` and `AbstractDocument.hasPermission` methods.
 
 ## LemonPrincipal
 
