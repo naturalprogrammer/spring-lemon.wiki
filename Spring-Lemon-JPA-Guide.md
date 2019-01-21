@@ -14,7 +14,7 @@ The `roles` field of AbstractUser holds all the user roles. It's a set of String
 
 And it's quite customizable — provide your own bean to override a built-in one. A simple example is `MySecurityConfig` in the _lemon-demo-jpa_ project.
 
-## Email Validation for Uniqueness
+## Email Validation for uniqueness
 
 `UniqueEmail` and `UniqueEmailValidator` define a constraint that's used in `AbstractUser` for ensuring uniqueness of emails of the user.
 
