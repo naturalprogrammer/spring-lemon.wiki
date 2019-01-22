@@ -2,7 +2,7 @@
 
 ## AbstractUser
 
-`AbstractUser` comes with the essential user fields, such as _email_ and _password_. Your User entity should inherit this. To know how, refer to the [getting started giude](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon).
+`AbstractUser` comes with the essential user fields, such as _email_ and _password_. Your User entity should inherit this. To know how, refer to the [getting started guide](https://github.com/naturalprogrammer/spring-lemon/wiki/Getting-Started-With-Spring-Lemon).
 
 ### Adding roles to your application
 
@@ -10,9 +10,9 @@ The `roles` field of AbstractUser holds all the user roles. It's a set of String
 
 ## Security configuration
 
-`LemonJpaSecurityConfig`, along all the helper beans in the `com.naturalprogrammer.spring.lemon.security` package, are responsible for configuring security of your application. This package is packed with many beautiful features, like stateless social signup/login.
+`LemonJpaSecurityConfig`, along with all the helper beans in the `com.naturalprogrammer.spring.lemon.security` package, are responsible for configuring security of your application. This package is packed with many beautiful features, like stateless social signup/login.
 
-And it's quite customizable — provide your own bean to override a built-in one. A simple example is `MySecurityConfig` in the _lemon-demo-jpa_ project.
+It's quite customizable — provide your own bean to override a built-in one. A simple example is `MySecurityConfig` in the _lemon-demo-jpa_ project.
 
 ## Email Validation for uniqueness
 
