@@ -167,6 +167,9 @@ Notice above the following:
       hibernate:
         ddl-auto: update
         use-new-id-generator-mappings: false
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQL5InnoDBDialect
     datasource:
       url: jdbc:mysql://localhost:3306/lemon?useSSL=false
       username: lemon
