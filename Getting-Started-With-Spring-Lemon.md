@@ -41,7 +41,7 @@ Fill in the following data there:
 * _Artifact_: The artifact name, e.g. `lemon-demo`
 * _Description_: A one line description about your application
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
-* _Boot Version_: Choose a version later than or equal to 2.1.0. We have tested it with 2.1.1.
+* _Boot Version_: Choose a version later than or equal to 2.1.0. We have tested it with 2.1.2.
 * _Dependencies_:
     * _SQL_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
     * _Core_: Optionally `DevTools`
@@ -64,7 +64,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-jpa</artifactId>
-        <version>1.0.0.RC1</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.RC2</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 
 <dependencies>
