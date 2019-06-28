@@ -1,4 +1,4 @@
-Just like `spring-lemon-jpa`, `spring-lemon-reactive` is another leafs in the spring-lemon set of libraries, which your reactive monoliths or authentication services can use. It adds authentication functionalities to _spring-lemon-commons-mongo_. It comes with a lot of things, which are discussed below. To know how use these, please refer to the [demo reactive application)[https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive].
+Just like `spring-lemon-jpa`, `spring-lemon-reactive` is another leafs in the spring-lemon set of libraries, which your reactive monoliths or authentication services can use. It adds authentication functionalities to _spring-lemon-commons-mongo_. It comes with a lot of things, which are discussed below. To know how use these, please refer to the (demo reactive application)[https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive].
 
 ## AbstractMongoUser
 
