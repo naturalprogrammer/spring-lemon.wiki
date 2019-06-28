@@ -2,7 +2,7 @@ Just like `spring-lemon-jpa`, `spring-lemon-reactive` is another leafs in the sp
 
 ## AbstractMongoUser
 
-`AbstractMongoUser` comes with the essential user fields, such as _email_ and _password_. Your User entity should inherit this. To know how, refer to the [demo reactive application|https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive].
+`AbstractMongoUser` comes with the essential user fields, such as _email_ and _password_. Your User entity should inherit this. To know how, refer to the [demo reactive application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive).
 
 ### Adding roles to your application
 
@@ -20,7 +20,7 @@ It's quite customizable — provide your own bean to override a built-in one.
 
 ## LemonReactiveController and LemonReactiveService
 
-`LemonReactiveController` and `LemonReactiveService` classes define a user-module API. You'll need to extend these. To know how, refer to the [demo reactive application|https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive].
+`LemonReactiveController` and `LemonReactiveService` classes define a user-module API. You'll need to extend these. To know how, refer to the [demo reactive application](https://github.com/naturalprogrammer/spring-lemon/tree/master/lemon-demo-reactive).
 
 _LemonReactiveService_ is composed of many protected methods, which could be overridden for any customization.
 
