@@ -41,9 +41,9 @@ Fill in the following data there:
 * _Artifact_: The artifact name, e.g. `lemon-demo`
 * _Description_: A one line description about your application
 * _Package Name_: Could be something like `com.naturalprogrammer.spring.lemondemo`
-* _Boot Version_: Choose a version later than or equal to 2.1.0. We have tested it with 2.1.2.
+* _Boot Version_: Choose a version later than or equal to 2.2.0. We have tested it with 2.2.0.
 * _Dependencies_:
-    * _SQL_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL` or whatever you want)
+    * _SQL_: Say `HSQLDB` in-memory database for this demo (but you can very well choose `MySQL`, `PostgreSQL` or whatever you want)
     * _Core_: Optionally `DevTools`
     * No need to include other dependencies, e.g. `Security`, `JPA`, `Mail` or `Web`; those would be transitively included by Spring Lemon.
 
@@ -64,7 +64,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-jpa</artifactId>
-        <version>1.0.0.RC2</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.RC3</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 
 <dependencies>
@@ -90,7 +90,7 @@ spring:
       client:
         provider:
           facebook:
-            user-info-uri: https://graph.facebook.com/me?fields=email,name,verified 
+            user-info-uri: https://graph.facebook.com/me?fields=email,name 
         registration:
           google:
             client-id: 1011974249454-6gq0hr01gqh3cndoqnss5r69tkk2nd84.apps.googleusercontent.com
@@ -232,13 +232,24 @@ lemon.enabled.json-prefix: true
 
 ## Providing _I18n_ messages
 
-Spring Lemon uses _I18n_ error messages when validating the input parameters. Hence, create a file named `messages.properties` inside `src\main\resources`, and paste the following into that:
+Spring Lemon uses _I18n_ error messages for bean validation errors. Hence, create a file named `ValidationMessages.properties` inside `src\main\resources`, and paste the following into that:
 
 ```
-#
-## Spring Lemon Normal Messages
-# 
+com.naturalprogrammer.spring.blank.email: Email needed
+com.naturalprogrammer.spring.invalid.email: Not a well formed email address
+com.naturalprogrammer.spring.invalid.email.size: Email must be between {min} and {max} characters
+com.naturalprogrammer.spring.duplicate.email: Email Id already used
+com.naturalprogrammer.spring.wrong.captcha: Looks like you are a robot! Please try again.
 
+com.naturalprogrammer.spring.invalid.password.size: Password must be between {min} and {max} characters
+
+com.naturalprogrammer.spring.different.passwords: Passwords do not match
+com.naturalprogrammer.spring.blank.password: Password needed
+```
+
+Similarly, for other custom messages, create `messages.properties` inside `src\main\resources`, and paste the following into that:
+
+```
 com.naturalprogrammer.spring.validationError: Validation Error
 
 com.naturalprogrammer.spring.verifySubject: Please verify your email id
@@ -278,30 +289,6 @@ com.naturalprogrammer.spring.blank: Please provide {0}
 
 com.naturalprogrammer.spring.userClaimAbsent: User claim absent in the authorization token
 com.naturalprogrammer.spring.fullTokenNotAllowed: Full authorization tokens aren't allowed here
-
-#
-## Spring Lemon Bean Validation messages
-# 
-
-com.naturalprogrammer.spring.blank.email: Email needed
-com.naturalprogrammer.spring.invalid.email: Not a well formed email address
-com.naturalprogrammer.spring.invalid.email.size: Email must be between {min} and {max} characters
-com.naturalprogrammer.spring.duplicate.email: Email Id already used
-com.naturalprogrammer.spring.wrong.captcha: Looks like you are a robot! Please try again.
-
-com.naturalprogrammer.spring.invalid.password.size: Password must be between {min} and {max} characters
-
-com.naturalprogrammer.spring.different.passwords: Passwords do not match
-com.naturalprogrammer.spring.blank.password: Password needed
-
-#
-## My Normal Messages
-# 
-
-
-#
-## My Bean Validation Messages
-# 
 ```
 # Extending Spring Lemon
 
