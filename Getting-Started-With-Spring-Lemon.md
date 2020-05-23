@@ -64,7 +64,7 @@ Add to your pom.xml (or build.gradle) the following repository and dependency:
     <dependency>
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-jpa</artifactId>
-        <version>1.0.0.RC3</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.RC4</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 
 <dependencies>
