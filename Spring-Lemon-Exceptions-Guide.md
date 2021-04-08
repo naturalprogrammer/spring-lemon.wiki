@@ -262,7 +262,7 @@ Throw the `VersionException` in cases like optimistic locking failure. Find its 
 
 Spring Lemon already comes with a rich set of exception handlers:
 
-![Spring Lemon exception handler hierarchy](https://cdn.pbrd.co/images/HJu2eD6.png)
+![Spring Lemon exception handler hierarchy](https://user-images.githubusercontent.com/703663/113957539-0b016580-983d-11eb-8bda-2992cdbdf2ba.png)
 
 Depending on the modules you are using, some or all of these would already be available to you. However, for the exception types not covered above, or for overriding any of the above handlers, you may need to code your own handlers.
 
