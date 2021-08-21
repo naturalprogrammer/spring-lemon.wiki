@@ -309,6 +309,10 @@ The `Long` generic parameter above is the type of the primary key.
 ## LemonController
 Spring Lemon API endpoints are coded in the abstract `LemonController` class. Extend it as below:
 ``` java
+import com.naturalprogrammer.spring.lemon.LemonController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 @RestController
 @RequestMapping("/api/core")
 public class MyController extends LemonController<User, Long> {
@@ -319,6 +323,8 @@ public class MyController extends LemonController<User, Long> {
 
 Spring Lemon comes with an abstract `LemonService` class, which has the service methods used by `LemonController`. Extend it as below:
 ``` java
+import com.naturalprogrammer.spring.lemon.LemonService;
+
 @Service
 public class MyService extends LemonService<User, Long> {
 
@@ -339,6 +345,8 @@ public class MyService extends LemonService<User, Long> {
 ## AbstractUserRepository
 Finally, you need to extend Spring Lemon's `AbstractUserRepository`, as below:
 ``` java
+import com.naturalprogrammer.spring.lemon.domain.AbstractUserRepository;
+
 public interface UserRepository extends AbstractUserRepository<User, Long> {
 
 }
@@ -351,6 +359,20 @@ Whatever we have coded so far is already a complete API with a great user module
 Add the following lines to the `User` class that we had coded previously:
 
 ```java
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
+
+import com.fasterxml.jackson.annotation.JsonView;
+import com.naturalprogrammer.spring.lemon.commons.util.UserUtils.SignupInput;
+import com.naturalprogrammer.spring.lemon.commons.util.UserUtils.SignUpValidation;
+import com.naturalprogrammer.spring.lemon.commons.util.UserUtils.UpdateValidation;
+import com.naturalprogrammer.spring.lemon.domain.AbstractUser;
+...
+public class User ...
+...
     public static final int NAME_MIN = 1;
     public static final int NAME_MAX = 50;
 
@@ -417,9 +439,6 @@ For extracting name when a user does Google or Facebook signup, add the followin
     	switch (registrationId) {
     		
     	case "facebook":
-    		nameKey = StandardClaimNames.NAME;
-    		break;
-    		
     	case "google":
 		nameKey = StandardClaimNames.NAME;
 		break;
