@@ -50,21 +50,14 @@ Fill in the following data there:
 Leave other fields to defaults.
 
 ## 2. Add Spring Lemon Dependency
-Add to your pom.xml (or build.gradle) the following repository and dependency:
+Add to your pom.xml (or build.gradle) the following dependency:
 ``` xml
-<repositories>
-    <repository>
-        <id>naturalprogrammer</id>
-        <url>https://naturalprogrammer.github.io/mvn-repository</url>
-    </repository>
-</repositories>
-
 <dependencies>
     ...
     <dependency>
         <groupId>com.naturalprogrammer.spring-lemon</groupId>
         <artifactId>spring-lemon-jpa</artifactId>
-        <version>1.0.0.RC5</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
+        <version>1.0.0.RC6</version> <!-- See https://github.com/naturalprogrammer/spring-lemon/releases for latest release -->
     </dependency>
 
 <dependencies>
