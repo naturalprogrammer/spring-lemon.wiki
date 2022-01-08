@@ -109,7 +109,8 @@ spring:
     livereload.enabled: false
 
   main.allow-bean-definition-overriding: true
-  server.servlet.session.persistent: false
+
+server.servlet.session.persistent: false
 
 logging:
   level:
